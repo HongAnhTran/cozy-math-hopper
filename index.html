@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Bước Nhảy Trí Tuệ</title>
+<meta name="claude:search" content="Bước Nhảy Trí Tuệ (Cozy Math Hopper) là game tính nhẩm chơi trên trình duyệt. Người chơi giải phép cộng, trừ, nhân, chia để giúp thú cưng nhảy qua các hòn đá trên suối trong 75 giây, nuôi thú tiến hóa 4 cấp và trang trí tổ ấm. Giao diện minh họa phong cảnh suối tươi sáng, có 4 vùng, 3 tốc độ và chế độ không tính giờ, mục tiêu mỗi ngày, trang xem tiến bộ cho phụ huynh, chuyển được tiếng Việt và tiếng Anh. A cozy mental math game with a virtual pet.">
+<meta name="author" content="Hong Anh Tran">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fff,#12303a);--soft:light-dark(#e6f4f1,#1c424c);--ink:light-dark(#10363f,#eefaf7);--dim:light-dark(#4a6a70,#a9c8ca);--sun:#ffc93c;--sun2:#d99400;--coral:light-dark(#d83a2b,#ff8d7a);--jade:light-dark(#0b7d72,#5fdcc4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font:400 16px/1.45 Lexend,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,textarea{font-family:inherit}b{font-weight:600}.num{font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}
+button{font-size:16px;font-weight:600;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+svg{display:block}.ic{width:22px;height:22px;flex:none}[hidden]{display:none!important}
+.go{background:var(--sun);color:#3a2700;font-size:21px;min-height:56px;padding:4px 24px;border-radius:18px;box-shadow:0 5px 0 var(--sun2);width:100%}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sun2)}.go:disabled{background:var(--soft);color:var(--dim);box-shadow:none;cursor:default}
+.alt{min-height:48px;border-radius:15px;background:var(--soft);padding:4px 18px;width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;position:relative}
+#stage{position:relative;overflow:hidden;background:linear-gradient(var(--s1),var(--s2) 46%)}
+#stage[data-z="1"]{--s1:light-dark(#8fdcf0,#0d2b45);--s2:light-dark(#fff3c4,#28586a);--h1:light-dark(#a9dcb0,#235260);--h2:light-dark(#5fb878,#1a4549);--w1:light-dark(#7fe0d6,#1b6470);--w2:light-dark(#1f9fa8,#0c3d4c);--g:light-dark(#6cc05a,#235c42);--g2:light-dark(#3f9a4c,#184634)}
+#stage[data-z="2"]{--s1:light-dark(#62c3ee,#0b2447);--s2:light-dark(#d9f6ff,#2a5a80);--h1:light-dark(#9cc7d8,#284c6b);--h2:light-dark(#4f93a8,#1c3b55);--w1:light-dark(#8be4f3,#1d5d83);--w2:light-dark(#1b86bd,#0b3357);--g:light-dark(#58b48a,#1f5650);--g2:light-dark(#2f8a6c,#15413f)}
+#stage[data-z="3"]{--s1:light-dark(#ffa98f,#2a2148);--s2:light-dark(#ffe5b0,#80506b);--h1:light-dark(#f09d94,#584267);--h2:light-dark(#b9687f,#3b2d50);--w1:light-dark(#ffcfa6,#7d5673);--w2:light-dark(#d2697c,#34284f);--g:light-dark(#8fae5a,#45543f);--g2:light-dark(#668a4a,#303e35)}
+#stage[data-z="4"]{--s1:light-dark(#4d8fe0,#0a1836);--s2:light-dark(#ffe0c9,#46608f);--h1:light-dark(#b9cdf0,#3d5382);--h2:light-dark(#6f8fcb,#263a66);--w1:light-dark(#b5e6ff,#325f96);--w2:light-dark(#3a73c4,#132c5c);--g:light-dark(#79b8a0,#2b5561);--g2:light-dark(#4b907f,#1d3f4c)}
+#stage>*{position:absolute}
+.hills{left:50%;bottom:62%;width:max(100%,600px);transform:translateX(-50%);height:min(240px,36%);overflow:visible}
+.cloud{width:150px;top:13%;left:6%;opacity:.85;animation:drift 26s ease-in-out infinite alternate}.cloud+.cloud{left:66%;top:24%;width:105px;animation-duration:34s}
+@keyframes drift{to{transform:translateX(60px)}}
+.water,.meadow{left:0;right:0;top:38%;bottom:0;background:linear-gradient(var(--w1),var(--w2));overflow:hidden}
+.meadow{background:linear-gradient(var(--g),var(--g2))}
+.rip{position:absolute;inset:-160px 0 0;width:100%;height:calc(100% + 160px);opacity:.42;animation:flow 7s linear infinite}@keyframes flow{to{transform:translateY(160px)}}
+.bank{bottom:0;height:64%;width:clamp(44px,17%,240px)}.bank.l{left:0}.bank.r{right:0;transform:scaleX(-1)}
+.plant{width:clamp(56px,13%,120px)}
+#top{z-index:6;inset:10px 12px auto;display:flex;gap:8px;align-items:center;pointer-events:none}#top>*{pointer-events:auto}
+.pill{display:flex;align-items:center;gap:5px;background:var(--paper);height:44px;border-radius:22px;padding:0 13px 0 9px;font-size:18px;font-weight:700}
+.rb{margin-left:auto;width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:none}
+#title{z-index:3;left:0;right:0;top:70px;text-align:center;font-size:clamp(34px,7vw,56px);line-height:1;font-weight:800;color:light-dark(#0c3640,#fff);padding:0 16px;text-wrap:balance;-webkit-text-stroke:9px light-dark(#fff,#0c3640);paint-order:stroke fill;stroke-linejoin:round}
+#hero{z-index:4;left:50%;bottom:calc(5% + 24px);transform:translateX(-50%);width:clamp(130px,30%,220px)}
+#hero button{display:block;width:78%;margin:0 auto -11%;position:relative;z-index:1}.bob{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes bob{50%{transform:scale(1.03,.965)}}
+#say{z-index:8;left:50%;transform:translateX(-50%);bottom:calc(7% + clamp(130px,29vw,210px));background:var(--paper);padding:9px 15px;border-radius:16px;font-size:15px;width:max-content;max-width:84%;text-align:center}
+.it{z-index:2;width:clamp(92px,25%,190px)}.it[data-k=garden]{left:4%;bottom:44%}.it[data-k=study]{right:4%;bottom:44%}.it[data-k=bed]{left:3%;bottom:calc(3% + 26px)}.it[data-k=water]{right:3%;bottom:calc(3% + 26px)}.home #hero{bottom:calc(5% + 38px);width:clamp(104px,26%,220px)}.home .it{width:clamp(84px,min(25%,22vh),190px)}.home #sheet{max-height:54vh}
+#sheet{background:var(--paper);padding:14px max(16px,calc(50% - 330px)) 12px;border-radius:24px 24px 0 0;margin-top:-22px;z-index:7;max-height:64vh;overflow-y:auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);padding:4px;border-radius:17px;margin-bottom:12px}
+.tabs button{min-height:44px;border-radius:14px;position:relative;font-size:17px}.tabs [aria-pressed=true]{background:var(--paper)}
+.dot{display:inline-block;background:var(--coral);color:light-dark(#fff,#3a0b04);font:600 13px Lexend,sans-serif;border-radius:10px;padding:2px 8px;margin-left:5px;vertical-align:1px}
+.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.zones button{border-radius:16px;padding:8px 10px;text-align:left;background:var(--soft);min-height:74px;line-height:1.2;display:flex;flex-direction:column;justify-content:space-between}
+.zones small,.pace small,.row small{font:500 13px/1.3 Lexend,sans-serif;color:var(--dim);display:block}
+.zones [aria-pressed=true],.pace [aria-pressed=true]{background:light-dark(#0b6b66,#5fdcc4);color:light-dark(#fff,#062a2b)}[aria-pressed=true] small{color:inherit!important}
+.zones :disabled{opacity:.62;cursor:default}.pace{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 12px}.pace button{background:var(--soft);border-radius:16px;min-height:56px;line-height:1.2;padding:6px 4px}
+.note{font-size:14px;color:var(--dim);text-align:center;margin-top:10px}
+.feed{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;margin-bottom:10px}.feed .go{width:auto;font-size:17px;min-height:48px;padding:2px 18px;grid-row:span 2}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:6px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row{background:var(--soft);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;justify-content:space-between}.row b{line-height:1.15;display:block}
+.row button{background:var(--sun);color:#3a2700;border-radius:12px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;width:100%}.row button:disabled{background:var(--paper);color:var(--dim);cursor:default}
+.skins{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.skins button{width:44px;height:44px;border-radius:50%;border:4px solid var(--paper)}.skins [aria-pressed=true]{outline:3px solid var(--ink)}
+.lang{font-size:15px;font-weight:700;margin-left:0}@media(max-width:600px){#title{font-size:30px;top:62px;padding:0 64px}.lang{position:absolute;right:0;top:52px}.zones{grid-template-columns:1fr 1fr}.zones button{min-height:58px}.pill{padding:0 10px 0 7px;font-size:16px}}
+@media(max-width:600px){.pace{gap:6px!important}.pace button{font-size:13px;padding:5px 1px!important}}
+@media(max-width:600px) and (max-height:730px){#title,.note{display:none}#hero{width:104px}#sheet{max-height:70vh}.zones button{min-height:52px;padding:6px 10px}}
+.goal{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:14px;margin-top:13px;line-height:1.3}.goal .bar{grid-column:1/-1;height:8px}.goal.ok .bar i{background:#2fae74}
+.fh,.fw,[data-m=h] .f0,[data-m=w] .f0{display:none}[data-m=h] .fh,[data-m=w] .fw{display:inline}
+.it svg *{transform-box:fill-box}.tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{opacity:.25;transform:translateY(-5px)}}.sw{animation:sw 3.4s ease-in-out infinite;transform-origin:50% 100%}@keyframes sw{50%{transform:rotate(4deg)}}.up{animation:up 4s ease-in-out infinite}@keyframes up{50%{transform:translateY(-4px)}}.fa{stroke-dasharray:16 9;animation:fa 1s linear infinite}@keyframes fa{to{stroke-dashoffset:-25}}
+.box.rep{text-align:left}.rep h2{text-align:center}.rep h3{font-size:18px;margin-top:4px}.ln{display:grid;grid-template-columns:112px 1fr 96px;gap:10px;align-items:center;font-size:14px;margin:7px 0}.ln span:last-child{text-align:right;font-variant-numeric:tabular-nums}.ln .bar i{background:#16a596}.ln .bar i.lo{background:#e2603c}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:118px;align-items:end;text-align:center;font-size:13px}.wk i{display:block;background:#16a596;border-radius:6px 6px 0 0;min-height:3px}
+@media(min-width:900px){#sheet{display:flex;flex-direction:column;justify-content:safe center}.home #sheet{max-height:none!important}#app:not(.play) #top{right:38px}#app:not(.play){grid-template:minmax(0,1fr)/minmax(0,1fr) 400px}#app:not(.play) #sheet{margin:0 0 0 -24px;border-radius:26px 0 0 26px;padding:22px;max-height:none}.zones{grid-template-columns:1fr 1fr}.pace{gap:6px}.pace button{font-size:14px;padding:6px 2px}.rows{grid-template-columns:1fr}.row{flex-direction:row;align-items:center}.row button{width:auto;min-width:112px;padding:4px 10px;flex:none}}
+</style>
+<style>
+#play{inset:0;z-index:5;display:none}.play #play{display:block}.play #title,.play #hero,.play #top,.play #sheet,.play #say{display:none}
+#play>*{position:absolute}
+#hud{left:12px;right:12px;top:10px;display:flex;gap:8px;align-items:center}
+#clock{font-size:22px;padding:0 14px;min-width:78px;justify-content:center}#clock.hot{background:#d83a2b;color:#fff}
+#card{left:50%;transform:translateX(-50%);top:66px;width:min(92%,460px);background:var(--paper);border-radius:24px;padding:10px 18px 16px;text-align:center}
+#q{font-size:clamp(36px,9vw,56px);font-weight:800;line-height:1.15;white-space:nowrap}
+#tbar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden}#tbar i{display:block;height:100%;width:100%;transform-origin:0 50%;background:#16a596;border-radius:7px}
+#tbar.mid i{background:#ffab1f}#tbar.low i{background:#e24a38}#tbar.ice i{background:#58c7ff}
+#msg{font-size:15px;min-height:22px;color:var(--dim)}
+.st{width:min(30%,190px);top:clamp(236px,46%,520px);transform:translate(-50%,-50%);z-index:1}.st svg,#base svg{width:100%}
+.st span{position:absolute;inset:0 0 26%;display:grid;place-items:center;font-size:clamp(30px,7.6vw,46px);font-weight:800;color:#10363f}
+.st:nth-of-type(1){left:19%}.st:nth-of-type(2){left:50%}.st:nth-of-type(3){left:81%}.st.ok .tp{fill:#ffd95c}.st.no .tp{fill:#f3a69b}
+.st:hover .tp{fill:#fff}.st.ok:hover .tp{fill:#ffd95c}
+@media(min-width:760px){.st:nth-of-type(1){left:27%}.st:nth-of-type(3){left:73%}.st{width:min(22%,190px)}}
+#base{left:50%;bottom:5%;width:min(42%,200px);transform:translateX(-50%)}#base.shake{animation:sh .16s linear infinite}@keyframes sh{25%{margin-left:-3px}75%{margin-left:3px}}
+#pet{left:50%;bottom:calc(5% + min(15vw,72px));width:min(30vw,18vh,140px);transform:translateX(-50%);z-index:3;pointer-events:none}
+#bub{position:absolute;inset:-9%;border-radius:50%;border:3px solid #fff;background:#bdf3ff55}
+#stat{left:12px;bottom:14px;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+#ice{right:14px;bottom:16px;width:76px;height:76px;border-radius:50%;background:conic-gradient(#58c7ff var(--p,0%),var(--soft) 0);display:grid;place-items:center;z-index:4}#ice span{width:62px;height:62px;border-radius:50%;background:var(--paper);display:grid;place-items:center;align-content:center;font-size:13px;line-height:1.1}#ice.full{animation:bob 1s infinite}
+.fl{position:absolute;left:50%;bottom:34%;z-index:9;font-size:26px;font-weight:800;color:#fff;-webkit-text-stroke:5px #10363f;paint-order:stroke fill;pointer-events:none;white-space:nowrap}
+#modal{position:fixed;inset:0;z-index:20;background:#062a33b8;display:grid;place-items:center;padding:16px;overflow-y:auto}
+.box{background:var(--paper);border-radius:28px;padding:20px;width:min(100%,430px);display:grid;gap:12px;text-align:center}.box h2{font-size:32px;line-height:1.05}.box>svg{width:150px;margin:0 auto}
+.big{font-size:52px;line-height:1;font-weight:800;color:var(--jade)}.got{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:20px;font-weight:700}.got span{display:flex;gap:4px;align-items:center}
+.miss{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:15px}.miss b{display:inline-block;margin:2px 7px;font-size:18px}
+textarea{width:100%;font:16px/1.4 monospace;border-radius:12px;border:2px solid var(--dim);background:var(--soft);color:var(--ink);padding:10px;height:76px;resize:none}
+@media(max-height:560px){#card{padding:4px 14px 9px;top:58px}#q{font-size:32px}#msg{font-size:13px;min-height:19px}.st{top:51%;width:min(20%,130px)}#base{width:130px;bottom:2%}#pet{width:84px;bottom:52px}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="berry" viewBox="0 0 24 24"><path d="M12 7C5 7 3 11 4 15s5 7 8 7 7-3 8-7-1-8-8-8z" fill="#e23f5d"/><path d="M12 8c-2-3-5-4-7-3 1 3 4 4 7 3zm0 0c1-3 4-5 7-4-1 3-4 5-7 4z" fill="#42a552"/><circle cx="8.500" cy="13" r="1.600" fill="#ffc0cb"/></symbol>
+<symbol id="wood" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#9a5b2c"/><circle cx="12" cy="12" r="7.500" fill="#e6b477"/><path d="M12 7l1.500 3.300 3.500.4-2.600 2.400.7 3.500-3.100-1.800-3.100 1.800.7-3.500L7 10.700l3.500-.4z" fill="#9a5b2c"/></symbol>
+<symbol id="gem" viewBox="0 0 24 24"><path d="M12 2l7 7-7 13L5 9z" fill="#35b6ea"/><path d="M12 2l7 7h-7z" fill="#a8ecff"/><path d="M5 9h7v13z" fill="#168bc4"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M12 12L22 8A10.500 10.500 0 1 1 17 3z" fill="#3ea65a"/><path d="M12 12L4 8m8 4l-7 6m7-6l3 8" stroke="#a5e39f" stroke-width="1.500" fill="none"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 2-6 4-8 0 2 1 3 2 3 2-3 1-6 3-9z" fill="#f0592f"/><path d="M12 12c3 3 4 4 4 6a4 4 0 0 1-8 0c0-2 2-3 4-6z" fill="#ffd34d"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><circle cx="15.500" cy="7" r="2.800" fill="none" stroke="currentColor" stroke-width="2.600"/><circle cx="8.500" cy="17" r="2.800" fill="none" stroke="currentColor" stroke-width="2.600"/></symbol>
+</svg>
+<div id="app">
+ <main id="stage" data-z="1">
+  <svg class="cloud" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 56a18 18 0 0 1 4-35 28 28 0 0 1 52-8 22 22 0 0 1 36 12 16 16 0 0 1 14 31z" fill="#fff"/></svg><svg class="cloud" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 56a18 18 0 0 1 4-35 28 28 0 0 1 52-8 22 22 0 0 1 36 12 16 16 0 0 1 14 31z" fill="#fff"/></svg>
+  <svg class="hills" id="hills" viewBox="0 0 900 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div id="ground"></div>
+  <h1 id="title">Bước Nhảy Trí Tuệ</h1>
+  <div id="top"></div><div id="items"></div>
+  <div id="hero"></div><div id="say" role="status" hidden></div>
+  <section id="play" aria-label="Lượt chơi">
+   <div id="hud"><div class="pill num" id="clock">1:15</div><div class="pill num" id="score" style="padding-left:13px">0</div><div class="pill num" id="combo" hidden></div><button class="rb" data-a="pause" aria-label="Tạm dừng"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div>
+   <div id="card"><div id="q" class="num" aria-live="polite"></div><div id="tbar"><i></i></div><div id="msg"></div></div>
+   <button class="st" data-a="st0"></button><button class="st" data-a="st1"></button><button class="st" data-a="st2"></button>
+   <div id="base"></div><div id="pet"></div>
+   <div id="stat"></div><button id="ice" data-a="ice"><span></span></button>
+  </section>
+ </main>
+ <section id="sheet"></section>
+</div>
+<div id="modal" hidden></div>
+<script>
+{
+/* ===== 1. CÂN BẰNG: mọi con số chỉnh ở đây ===== */
+const DEBUG = new URLSearchParams(location.search).has('debug'); // thêm ?debug vào địa chỉ để hiện công cụ thử nghiệm
+const RUN = 75, XP = [0, 60, 240, 600], BOND = 150;
+const ZONES = [
+  { n: "Suối Mầm Xanh|Green Sprout Stream", d: "Cộng trừ đến 20|Add, subtract to 20", b: 1, w: 1, g: 0, k: 1 },
+  { n: "Thác Rồng Nhỏ|Little Dragon Falls", d: "Cộng trừ đến 99|Add, subtract to 99", b: 2, w: 2, g: 0, k: 1.25 },
+  { n: "Hồ Tinh Anh|Bright Lake", d: "Nhân chia|Multiply, divide", b: 2, w: 3, g: 1, k: 1 },
+  { n: "Đỉnh Thông Thái|Wisdom Peak", d: "Hai phép tính|Two operations", b: 3, w: 4, g: 2, k: 1.6 }];
+const PACE = [
+  { n: "Thư giãn|Relaxed", t: 8, m: 1, lily: 2 }, { n: "Nhịp nhanh|Quick", t: 4, m: 2, lily: 1 }, { n: "Siêu tốc|Turbo", t: 2.2, m: 3.5, lily: 0 },
+  { n: 'Thong thả|Untimed', t: 1, m: .5, lily: 0, free: true }]; // không tính giờ, đủ FREE_N câu thì về đích
+const FREE_N = 20, GIFT = { b: 15, w: 20, g: 2 };
+const SKILL = { add: 'Cộng|Addition', sub: 'Trừ|Subtraction', mul: 'Nhân|Multiplication', div: 'Chia|Division', mix: 'Hai phép tính|Two operations' };
+const GOALS = [ // lv: cấp thú tối thiểu; hit: câu đúng này có được tính không
+  { lv: 1, n: 15, d: 'Đúng {n} câu cộng|Get {n} additions right', hit: q => skill(q) == 'add' },
+  { lv: 1, n: 15, d: 'Đúng {n} câu trừ|Get {n} subtractions right', hit: q => skill(q) == 'sub' },
+  { lv: 1, n: 8, d: 'Đạt combo {n}|Reach a combo of {n}', combo: true },
+  { lv: 3, n: 8, z: 3, d: 'Đúng {n} câu nhân {k}|Get {n} questions right with × {k}', hit: (q, k) => skill(q) == 'mul' && q.match(/\d+/g).includes(String(k)) },
+  { lv: 3, n: 10, d: 'Đúng {n} câu chia|Get {n} divisions right', hit: q => skill(q) == 'div' },
+  { lv: 4, n: 10, d: 'Đúng {n} câu hai phép tính|Get {n} two-step questions right', hit: q => skill(q) == 'mix' }];
+const PETS = [
+  { n: "Trứng Mầm Xanh|Sprout Egg", h: 130, s: "Có lá sen che chở khi bạn mới tập nhảy.|Lily pads look after you while you learn to hop.", say: ["Lắc lư, lắc lư…|Wobble, wobble…", "Tớ sắp nở rồi đó!|I'm about to hatch!", "Cho tớ ăn quả mọng nhé?|May I have some berries?"] },
+  { n: "Bé Rồng Nước|Water Dragonling", h: 188, s: "Khiên Bọt Nước: cứ 5 bước đúng liên tiếp sẽ có khiên đỡ một lần sai.|Bubble Shield: 5 right answers in a row earn a shield that blocks one mistake.", say: ["Mình đi nhảy suối đi!|Let's go stream hopping!", "Bong bóng của tớ xịn lắm!|My bubbles are the best!", "Sai cũng không sao, thử lại nha.|Mistakes are fine, just try again."] },
+  { n: "Linh Thú Suối Nguồn|Spring Spirit", h: 160, s: "Đóng Băng: đủ 6 bước đúng, bấm để đá ngừng nứt trong 5 giây.|Freeze: after 6 right answers, tap to stop the stone cracking for 5 seconds.", say: ["Hít sâu, nghĩ từ từ thôi.|Deep breath, take your time.", "Bảng cửu chương dễ như ăn quả mọng!|Times tables are as easy as berries!", "Suối hôm nay mát quá.|The stream feels lovely today."] },
+  { n: "Rồng Thông Thái|Wise Dragon", h: 214, s: "Hào Quang: nhân đôi mọi Xu Gỗ nhận được.|Aura: doubles all the Wood Coins you earn.", say: ["Nhân chia trước, cộng trừ sau nhé.|Multiply and divide before you add and subtract.", "Tổ của mình đẹp ghê!|Our nest looks wonderful!", "Bạn giỏi hơn hôm qua rồi đó.|You're better than yesterday."] }];
+const HOME = {
+  garden: { n: "Khu vườn|Garden", t: ["Chậu Mầm Nhỏ|Little Sprout Pot", "Khóm Hoa Chuông|Bellflowers", "Cây Đại Thụ Phát Sáng|Glowing Great Tree"], w: [40, 130, 320], g: 16 },
+  study: { n: "Góc tri thức|Study corner", t: ["Bảng Gỗ Tập Đếm|Counting Board", "Kệ Sách Cổ Tích|Storybook Shelf", "Đài Ngắm Sao|Star Observatory"], w: [60, 180, 420], g: 20 },
+  bed: { n: "Góc ngủ|Bed", t: ["Ổ Rơm Ấm|Warm Straw Nest", "Đệm Lá Sen Êm|Soft Lily Cushion", "Giường Mây Cổ Thụ|Cloud Tree Bed"], w: [30, 110, 280], g: 12 },
+  water: { n: "Góc nước|Water corner", t: ["Chậu Gỗ Nhỏ|Little Wooden Tub", "Hồ Đá Cuội Mát|Cool Pebble Pond", "Thác Nước Pha Lê|Crystal Waterfall"], w: [50, 150, 360], g: 16 } };
+const SKINS = [340, 20, 45, 90, 170, 200, 235, 265, 290, 315];
+
+/* ===== 2. TIỆN ÍCH, LƯU TRỮ ===== */
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const T = s => s.split('|')[S.lang == 'en' ? 1 : 0]; // mỗi câu viết 'tiếng Việt|English'
+const fmt = (n, o) => n.toLocaleString(S.lang == 'en' ? 'en-US' : 'vi-VN', o), ic = i => `<svg class="ic" aria-hidden="true"><use href="#${i}"/></svg>`;
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const move = (el, frames, ms, o = {}) => calm.matches ? null : el.animate(frames, { duration: ms, easing: 'ease-out', ...o });
+const guess = () => { try { return (navigator.languages || []).some(l => /^vi/i.test(l)) || /Saigon|Ho_Chi_Minh/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? 'vi' : 'en'; } catch { return 'vi'; } };
+const KEY = 'buoc-nhay-tri-tue';
+const fresh = () => ({ saveVersion: 2, lang: guess(), berries: 0, wood: 0, crystals: 0, best: {}, legacyBestScoreByZone: null, reviewQueue: { 1: [], 2: [], 3: [], 4: [] },
+  paceTier: 1, streakDays: 0, restLeaves: 1, lastPlayedDate: null, soundOn: true, petLevel: 1, petXp: 0, bondLevel: 0, bondXp: 0, skin: -1, selectedZone: 1, stats: {}, days: {}, daily: null, home: { bed: 0, garden: 0, water: 0, study: 0 } });
+const int = (v, lo, hi, d = lo) => Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.floor(v))) : d;
+function clean(o) { // đọc tệp lưu mọi phiên bản, bỏ dữ liệu lạ
+  if (!o || typeof o !== 'object') throw 0;
+  const s = fresh(), M = 1e7;
+  for (const k of ['berries', 'wood', 'crystals', 'streakDays', 'petXp']) s[k] = int(o[k], 0, M);
+  s.petLevel = int(o.petLevel, 1, 4); s.petXp = Math.max(s.petXp, XP[s.petLevel - 1]);
+  s.bondLevel = int(o.bondLevel, 0, 10); s.bondXp = int(o.bondXp, 0, BOND - 1); s.skin = int(o.skin, -1, s.bondLevel - 1);
+  s.restLeaves = int(o.restLeaves, 0, 2, 1); s.paceTier = int(o.paceTier, 1, 4); s.selectedZone = int(o.selectedZone, 1, s.petLevel);
+  s.soundOn = o.soundOn !== false; if (o.lang == 'vi' || o.lang == 'en') s.lang = o.lang; if (/^\d{4}-\d\d-\d\d$/.test(o.lastPlayedDate)) s.lastPlayedDate = o.lastPlayedDate;
+  for (const k in s.home) s.home[k] = int(o.home?.[k], 0, 3);
+  const pair = v => [int(v?.[0], 0, M), int(v?.[1], 0, M)];
+  for (const k of [...Object.keys(SKILL), 2, 3, 4, 5, 6, 7, 8, 9]) if (o.stats?.[k]) s.stats[k] = pair(o.stats[k]);
+  for (const k of Object.keys(o.days || {}).filter(k => /^\d{4}-\d\d-\d\d$/.test(k)).sort().slice(-14)) s.days[k] = pair(o.days[k]);
+  if (o.daily && GOALS[o.daily.id] && typeof o.daily.date == 'string') s.daily = { date: o.daily.date.slice(0, 10), id: int(o.daily.id, 0, 5), k: int(o.daily.k, 2, 9), n: int(o.daily.n, 0, 99), done: !!o.daily.done };
+  if (o.saveVersion >= 2) {
+    for (let z = 1; z < 5; z++) for (let p = 1; p < 5; p++) { const b = o.best?.[`${z}-${p}`]; if (b) s.best[`${z}-${p}`] = { score: int(b.score, 0, 1e9), steps: int(b.steps, 0, M) }; }
+    for (let z = 1; z < 5; z++) if (Array.isArray(o.reviewQueue?.[z])) s.reviewQueue[z] = o.reviewQueue[z].filter(p => p && typeof p.text === 'string' && p.text.length < 20 && Number.isInteger(p.ans) && Array.isArray(p.smart)).slice(0, 20).map(p => ({ text: p.text, ans: p.ans, smart: p.smart.filter(Number.isInteger), correct: int(p.correct, 0, 1) }));
+  } else s.legacyBestScoreByZone = o.bestScoreByZone || null;
+  return s;
+}
+let S = fresh(), tab = 'river', R = null, phase = 'idle';
+try { const raw = localStorage.getItem(KEY); if (raw) try { S = clean(JSON.parse(raw)); } catch { localStorage.setItem(KEY + '-loi', raw); } } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+/* ===== 3. ÂM THANH: tổng hợp, không cần tệp ===== */
+let AC; const SFX = { jump: [523, 784], combo: [659, 784, 1047], shield: [880, 1320, 1760], freeze: [2093, 1568, 2637], sprint: [784, 784], splash: [220, 165], finish: [523, 659, 784, 1047, 1319], evolve: [392, 523, 659, 784, 1047], buy: [587, 880], tap: [440] };
+function sfx(n) { if (!S.soundOn) return; try {
+  AC ??= new (window.AudioContext || window.webkitAudioContext)(); AC.resume?.();
+  SFX[n].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + i * (n == 'finish' || n == 'evolve' ? .13 : .07);
+    o.type = n == 'splash' ? 'sine' : 'triangle'; o.frequency.setValueAtTime(f, t); if (n == 'splash') o.frequency.exponentialRampToValueAtTime(f / 2, t + .3);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.13, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + .28); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + .3); }); } catch {} }
+
+/* ===== 4. HÌNH VẼ: một thân thú, mỗi cấp gắn thêm bộ phận ===== */
+function pet(l, skin = -1, mood = '') { // mood: '' thường, 'h' vui, 'w' lo
+  const h = skin < 0 ? PETS[l - 1].h : SKINS[skin], a = `hsl(${h} 62% 58%)`, d = `hsl(${h} 58% 43%)`, b = `hsl(${h} 75% 88%)`, gold = '#ffcf4a';
+  const eye = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="6.500" ry="8.500" fill="#14323c"/><circle cx="${x + 2}" cy="${y - 3}" r="2.700" fill="#fff"/>`;
+  const line = (d, w = 3.5) => `<path d="${d}" fill="none" stroke="#14323c" stroke-width="${w}" stroke-linecap="round"/>`;
+  const face = y => `<g class="f0">${eye(55, y)}${eye(85, y)}${line(`M63 ${y + 8}q7 8 14 0`, 3)}</g><g class="fh">${line(`M48 ${y + 2}q7-10 14 0`, 4)}${line(`M78 ${y + 2}q7-10 14 0`, 4)}<path d="M61 ${y + 7}h18c0 15-18 15-18 0z" fill="#8c2438"/><path d="M65 ${y + 15}q5-5 10 0-5 5-10 0z" fill="#ff8f9c"/></g><g class="fw">${eye(55, y + 1)}${eye(85, y + 1)}${line(`M46 ${y - 11}l12-5`)}${line(`M94 ${y - 11}l-12-5`)}<ellipse cx="70" cy="${y + 13}" rx="4.500" ry="5.500" fill="#8c2438"/><path d="M103 ${y - 20}c6 8 7 13 0 14-7-1-6-6 0-14z" fill="#7fdcff"/></g><ellipse cx="43" cy="${y + 11}" rx="6" ry="4" fill="#ff8f9c" opacity=".75"/><ellipse cx="97" cy="${y + 11}" rx="6" ry="4" fill="#ff8f9c" opacity=".75"/>`;
+  const svg = s => `<svg viewBox="0 0 140 140" data-m="${mood}" role="img" aria-label="${T(PETS[l - 1].n)}">${s}</svg>`;
+  if (l == 1) return svg(`<path d="M70 28q-3-14 1-22" stroke="#3f9a4c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M71 12c-14-12-24-7-27-3 7 10 18 11 27 3zm0 0c7-13 20-13 25-9-4 11-14 15-25 9z" fill="#56bd5c"/>
+    <ellipse cx="54" cy="133" rx="12" ry="6" fill="${d}"/><ellipse cx="86" cy="133" rx="12" ry="6" fill="${d}"/><path d="M70 24c27 0 46 38 46 66a46 43 0 0 1-92 0c0-28 19-66 46-66z" fill="${b}"/><path d="M70 133a46 43 0 0 0 46-43c0-17-7-38-19-51 9 36-8 74-55 84 8 6 17 10 28 10z" fill="${a}" opacity=".45"/>
+    <path d="M42 52q8-14 16-18-1 14-16 18zM96 46a9 9 0 1 1 8 12zM34 106a10 10 0 0 1 16 14z" fill="${a}"/>${face(84)}`);
+  const wing = `<path d="M44 92C14 52 4 62 2 84c8-3 12 0 14 7 7-3 12 0 14 8z" fill="${gold}"/><path d="M44 92C24 68 12 68 2 84c14-6 28-4 42 8z" fill="#fff" opacity=".45"/>`;
+  const mane = `<path d="M38 66C16 62 10 44 14 32c8 10 18 10 28 14zM36 80C18 84 8 76 5 66c10 3 20 2 30 2z" fill="${d}"/>`;
+  const antler = c => `<path d="M52 32C44 24 44 14 40 6m5 14c-6 0-10-3-13-6" stroke="${c}" stroke-width="6" stroke-linecap="round" fill="none"/>`;
+  const both = s => s + `<g transform="matrix(-1 0 0 1 140 0)">${s}</g>`;
+  return svg((l == 4 ? `<circle cx="70" cy="60" r="56" fill="${gold}" opacity=".28"/>` + both(wing) : '') + (l > 2 ? both(mane) : both(`<path d="M38 60C22 58 16 48 16 40c10 2 18 4 26 8z" fill="${d}"/>`)) +
+    `<path d="M88 120c26 8 40-4 37-22-1-8 7-10 9-16-14-1-20 8-18 18 2 9-12 10-24 4z" fill="${d}"/>` + (l > 2 ? both(antler(l == 4 ? gold : '#7fcf6a')) : both(`<path d="M50 34q-6-12-2-19 9 4 12 14z" fill="${gold}"/>`)) +
+    `<ellipse cx="54" cy="133" rx="13" ry="6" fill="${d}"/><ellipse cx="86" cy="133" rx="13" ry="6" fill="${d}"/><path d="M42 108c0-22 56-22 56 0 0 34-56 34-56 0z" fill="${a}"/><ellipse cx="70" cy="114" rx="18" ry="17" fill="${b}"/><path d="M58 109h24m-25 9h26" stroke="${a}" stroke-width="2.500" opacity=".6"/>
+    <path d="M70 26c25 0 39 16 39 36S95 95 70 95 31 82 31 62s14-36 39-36z" fill="${a}"/><path d="M70 95c25 0 39-13 39-33 0-12-5-22-14-29 6 26-10 48-52 51 7 7 16 11 27 11z" fill="${d}" opacity=".35"/><path d="M42 48q8-13 21-15" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55" fill="none"/>` + face(62) +
+    (l == 3 ? `<path d="M70 98l7 8-7 11-7-11z" fill="#8cf0ff"/>` : '') + (l == 4 ? `<circle cx="55" cy="62" r="13" fill="none" stroke="#7a4b12" stroke-width="3"/><circle cx="85" cy="62" r="13" fill="none" stroke="#7a4b12" stroke-width="3"/><path d="M68 62h4" stroke="#7a4b12" stroke-width="3"/><path d="M70 98l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="${gold}"/>` : ''));
+}
+const setMood = (el, m) => { const s = el.querySelector('svg'); if (s && s.dataset.m != m) s.dataset.m = m; };
+const stone = `<svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="80" cy="76" rx="78" ry="22" fill="#fff" opacity=".38"/><path d="M8 46c0 34 28 44 72 44s72-10 72-44z" fill="#8a9c9f"/><path class="tp" d="M8 44C8 20 38 8 82 8s70 14 70 36-30 32-72 32S8 68 8 44z" fill="#e9efe9"/><path d="M14 62c8 20 34 25 60 26-24-6-46-12-60-26z" fill="#6f8286"/><path d="M118 12c20 5 34 16 34 32 0 7-4 13-10 18-1-9-8-9-10-17-2-9-14-14-14-33z" fill="#79bf62"/></svg>`;
+const baseStone = stone.replace('</svg>', '<g id="crack" fill="none" stroke="#33484d" stroke-width="3.500" stroke-linejoin="round" opacity=".1"><path d="M80 9l-8 18 14 11-9 16 6 22M72 27L48 33 34 24M86 38l28 3 12 13M77 54l-26 6-9 11"/></g></svg>');
+const G = { // nội thất: 4 góc x 3 bậc
+  bed: [`<ellipse cx="70" cy="96" rx="58" ry="19" fill="#b97c22"/><ellipse cx="70" cy="88" rx="58" ry="19" fill="#f0bb4a"/><ellipse cx="70" cy="86" rx="38" ry="10" fill="#c98a2a"/><path d="M18 92l-10-8m18 14l-8 9m92-7l12 7m-6-20l14-6M50 102l-4 10m44-9l5 9" stroke="#f0bb4a" stroke-width="4" stroke-linecap="round"/>`,
+    `<ellipse cx="70" cy="98" rx="64" ry="17" fill="#227a45"/><path d="M70 90L128 80C140 100 110 112 70 112S0 100 12 82s96-26 110-8z" fill="#46b765"/><path d="M34 78c0-20 72-20 72 0 0 18-72 18-72 0z" fill="#ff9db0"/><path d="M42 74c6-10 50-11 56-1" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>`,
+    `<path d="M14 40c-8 30-4 58 2 72h12V60zM126 40c8 30 4 58-2 72h-12V60z" fill="#8a5429"/><path d="M12 42C30 4 110 4 128 42c-28-18-88-18-116 0z" fill="#4fae5a"/><g class="up"><path d="M20 104a17 17 0 0 1 4-32 20 20 0 0 1 32-10 24 24 0 0 1 40 4 18 18 0 0 1 22 38z" fill="#fff"/><path d="M20 104a17 17 0 0 1-8-20c20 14 80 14 114 4 0 8-4 14-8 16z" fill="#c3e3f5"/></g>`],
+  garden: [`<path d="M44 74h52l-8 38H52z" fill="#d9713f"/><path d="M40 66h60v12H40z" fill="#ef8d55"/><g class="sw"><path d="M70 66V40" stroke="#3f9a4c" stroke-width="6"/><path d="M70 46C50 46 42 32 44 24c14-1 25 8 26 22zm0-6c2-16 14-22 26-20 0 12-10 22-26 20z" fill="#5cc263"/></g>`,
+    `<path d="M34 112Q30 70 44 44m26 68V30m34 82q6-40-8-62" stroke="#3a8f49" stroke-width="5" fill="none"/>` + [[44, 40, '#ff86a5'], [70, 22, '#ffd34d'], [96, 46, '#7fa8ff']].map(([x, y, c], i) => `<g class="sw" style="transform-origin:50% 0;animation-delay:-${i}s"><path d="M${x} ${y}c-18 2-16 20-20 28 6 4 8-2 13 2 5 4 9 4 14 0 5-4 7 2 13-2-4-8-2-26-20-28z" fill="${c}"/><circle cx="${x}" cy="${y + 33}" r="4" fill="#fff6c9"/></g>`).join('') + `<path d="M10 112c4-22 26-22 34-6 10-16 38-16 46 0 8-16 34-14 40 6z" fill="#4fae5a"/>`,
+    `<circle cx="70" cy="46" r="52" fill="#fff4a8" opacity=".4"/><path d="M58 114c6-20 4-36 2-50h20c-2 16-2 32 6 50z" fill="#8a5429"/><path d="M70 0c22 0 30 12 32 20 18 0 30 14 24 32-6 16-30 22-56 22S20 68 14 52C8 34 20 20 38 20 40 12 48 0 70 0z" fill="#52b868"/><path d="M126 52c-6 16-30 22-56 22S20 68 14 52c30 14 84 12 104-18 8 4 10 12 8 18z" fill="#2f8f55"/>` + [[34, 40], [58, 22], [88, 34], [104, 52], [66, 54], [18, 88], [118, 90]].map(([x, y], i) => `<circle class="tw" style="animation-delay:-${i * .7}s" cx="${x}" cy="${y}" r="5" fill="#fff08a"/>`).join('')],
+  water: [`<path d="M22 72h96l-10 40H32z" fill="#a96a35"/><path d="M50 74l4 38m32-38l-4 38" stroke="#7d4a20" stroke-width="3"/><path d="M26 90h88" stroke="#ffd06b" stroke-width="5"/><ellipse cx="70" cy="72" rx="48" ry="12" fill="#c98a4d"/><ellipse cx="70" cy="72" rx="40" ry="8" fill="#5fd0ea"/>`,
+    `<ellipse cx="70" cy="92" rx="66" ry="22" fill="#7d9296"/><ellipse cx="70" cy="88" rx="54" ry="16" fill="#3fb8dc"/><path class="up" d="M40 86h22m14 7h26" stroke="#d6f6ff" stroke-width="3" stroke-linecap="round"/>` + [[8, 92], [22, 106], [48, 112], [80, 113], [108, 107], [130, 94], [116, 78], [24, 78]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="8" fill="${i % 2 ? '#cfdcdc' : '#a9bbbd'}"/>`).join('') + `<path d="M88 82l12-6a12 6 0 1 1-6-4z" fill="#4fb560"/>`,
+    `<path d="M10 104L30 24l26-18 30 10 26-4 20 92z" fill="#6f8fae"/><path d="M10 104L30 24l26-18-14 98z" fill="#94b3cc"/><path d="M48 16h42l8 84H40z" fill="#8be6ff"/><path class="fa" d="M58 18l-6 80m20-80v80m12-80l4 80" stroke="#fff" stroke-width="4" opacity=".8"/><path class="tw" d="M112 12l8-12 8 14-7 22zM22 26l6-20 9 14-5 18z" fill="#b8f4ff"/><ellipse cx="70" cy="102" rx="64" ry="13" fill="#46bfe6"/><path class="up" d="M36 98q10-10 18 0 8-9 16 0 9-9 18 0 8-8 16 0z" fill="#fff"/>`],
+  study: [`<path d="M34 112l8-40m64 40l-8-40" stroke="#7d4a20" stroke-width="7"/><rect x="18" y="20" width="104" height="66" rx="8" fill="#a96a35"/><rect x="26" y="28" width="88" height="50" rx="4" fill="#2d6b5b"/><text x="70" y="65" text-anchor="middle" font-size="32" font-weight="700" fill="#fff" font-family="Lexend,sans-serif">1 2 3</text>`,
+    `<rect x="24" y="4" width="92" height="108" rx="8" fill="#8a5429"/><path d="M32 12h76v28H32zm0 34h76v28H32zm0 34h76v26H32z" fill="#5f3716"/>` + ['#ff7b67', '#ffd04d', '#58c3b5', '#7fa8ff', '#ff9db0', '#8fd46b'].map((c, i) => [16, 50, 83].map((y, r) => `<rect x="${35 + i * 12}" y="${y + (i + r) % 3 * 2}" width="10" height="${(r == 2 ? 23 : 24) - (i + r) % 3 * 2}" rx="2" fill="${c}"/>`).join('')).join(''),
+    `<path d="M26 68h88v44H26z" fill="#e8dcc0"/><path d="M90 68h24v44H90z" fill="#c4b28d"/><path d="M58 112V92a12 12 0 0 1 24 0v20z" fill="#7d4a20"/><path d="M20 68a50 50 0 0 1 100 0z" fill="#3f6fc0"/><path d="M96 26a50 50 0 0 1 24 42H92z" fill="#2b4f93"/><path d="M66 62L98 6l18 10-34 52z" fill="#ffcf4a"/><path d="M96 4l24 13" stroke="#b97c22" stroke-width="6" stroke-linecap="round"/><path class="tw" d="M28 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff08a"/>`] };
+const itemSvg = (k, t) => `<svg viewBox="0 0 140 120" role="img" aria-label="${t ? T(HOME[k].t[t - 1]) : T(HOME[k].n) + T(', chưa xây|, not built')}">${t ? `<ellipse cx="70" cy="111" rx="66" ry="9" fill="#0b3a3a" opacity=".2"/>` + G[k][t - 1] : `<ellipse cx="70" cy="96" rx="54" ry="18" fill="#fff" opacity=".28"/><path d="M70 86v20m-10-10h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`}</svg>`;
+function scene() {
+  const z = +$('stage').dataset.z, tree = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 0h8v-20h-8z" fill="#7a4e2c"/><circle cy="-36" r="24" fill="var(--g2)"/><circle cx="-7" cy="-42" r="15" fill="var(--g)"/></g>`;
+  $('hills').innerHTML = `<circle cx="${[640, 250, 450, 660][z - 1]}" cy="${z == 3 ? 150 : 84}" r="${z == 3 ? 74 : 44}" fill="#fff6d0" opacity=".9"/>` +
+    (z == 4 ? `<path d="M0 240L150 90l70 60L380 20l150 150 90-80 280 150z" fill="var(--h1)"/><path d="M380 20l-52 42 30-6 18 20 22-18 34 14zM150 90l-28 28 24-5 16 14 16-14z" fill="#fff"/>` : `<path d="M0 240V140q110-70 230-10t230-30 230 20 210-30v150z" fill="var(--h1)"/>`) +
+    (z == 2 ? `<path d="M380 240V70q70-30 150 0v170z" fill="var(--h2)"/><path d="M420 240V68q36-12 70 0v172z" fill="#e9fbff"/><path d="M440 72v168m28-170v170" stroke="var(--w1)" stroke-width="5"/>` : '') +
+    `<path d="M0 240v-52q130-44 270 6t290-6 340-14v66z" fill="var(--h2)"/>` + [[60, 200, .9], [130, 206, .7], [300, 212, .8], [600, 205, .9], [690, 200, 1.1], [790, 198, .8], [860, 202, 1]].map(a => tree(...a)).join('');
+  $('ground').className = tab == 'home' && !R ? 'meadow' : 'water';
+  $('ground').innerHTML = $('ground').className == 'meadow' ? `<svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="gr" width="110" height="90" patternUnits="userSpaceOnUse"><path d="M14 24q2-8 0-14m6 14q0-8 5-12M70 70q2-8 0-14m6 14q0-8 5-12" stroke="#fff" opacity=".28" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="92" cy="22" r="3.500" fill="#fff4a8"/></pattern></defs><rect width="100%" height="100%" fill="url(#gr)"/><ellipse cx="50%" cy="80%" rx="34%" ry="17%" fill="#fff0b8" opacity=".3"/></svg>`
+    : `<svg class="rip" aria-hidden="true"><defs><pattern id="rp" width="220" height="160" patternUnits="userSpaceOnUse"><path d="M20 30q18-9 36 0t36 0M130 72q14-7 28 0t28 0M50 122q14-7 28 0t28 0M160 146q10-5 20 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></pattern></defs><rect width="100%" height="100%" fill="url(#rp)"/></svg>`;
+  document.querySelectorAll('.bank,.plant').forEach(e => e.remove());
+  if ($('ground').className == 'water') $('ground').insertAdjacentHTML('afterend', ['l', 'r'].map(c => `<svg class="bank ${c}" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0c30 4 26 50 44 90s-6 70 20 110 20 70 36 100H0z" fill="var(--g2)"/><path d="M0 0c20 4 16 50 32 90s-6 70 18 110 20 70 34 100H0z" fill="var(--g)"/></svg>`).join('') +
+    [['left:0;bottom:3%', 1], ['right:0;bottom:12%', -1], ['left:0;bottom:36%', 1]].map(([p, s]) => `<svg class="plant" style="${p}" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50) scale(${s} 1) translate(-50)"><path d="M0 100C-4 60 22 50 30 70c6-18 34-14 32 8 14-6 24 8 20 22z" fill="var(--g2)"/><path d="M36 80Q34 40 26 20m18 60q2-34 14-52" stroke="var(--g2)" stroke-width="5" fill="none"/><circle cx="26" cy="20" r="11" fill="#ff8fa3"/><circle cx="26" cy="20" r="4.500" fill="#ffe27a"/><circle cx="59" cy="28" r="9" fill="#fff"/><circle cx="59" cy="28" r="3.500" fill="#ffb52e"/></g></svg>`).join(''));
+}
+
+/* ===== 5. SINH PHÉP TÍNH (Phụ lục A của GDD) ===== */
+const skill = q => { const o = q.match(/[+−×:]/g) || []; return o.length > 1 ? 'mix' : { '+': 'add', '−': 'sub', '×': 'mul', ':': 'div' }[o[0]]; };
+function daily() { // mỗi ngày một mục tiêu, cố định đến hết ngày
+  const t = today(); if (S.daily?.date == t) return S.daily;
+  const seed = [...t].reduce((a, c) => (a * 31 + c.charCodeAt()) >>> 0, 7), ok = GOALS.map((g, i) => i).filter(i => GOALS[i].lv <= S.petLevel);
+  return S.daily = { date: t, id: ok[seed % ok.length], k: 2 + (seed >>> 5) % 8, n: 0, done: false };
+}
+const goalText = () => { const d = daily(), g = GOALS[d.id]; return T(g.d).replace('{n}', g.n).replace('{k}', d.k); };
+function track(q, hit) {
+  const add = (o, k) => { (o[k] ??= [0, 0])[hit ? 0 : 1]++; }, k = skill(q); add(S.stats, k); add(S.days, today());
+  if (k == 'mul') for (const n of new Set(q.match(/\d+/g))) add(S.stats, n);
+  const ds = Object.keys(S.days).sort(); while (ds.length > 14) delete S.days[ds.shift()];
+  const d = daily(), g = GOALS[d.id]; if (d.done || !hit) return false;
+  if (g.combo) d.n = Math.max(d.n, R.combo); else if (g.hit(q, d.k)) d.n++;
+  if (d.n < g.n) return false; d.n = g.n; d.done = true; gain(GIFT.b, GIFT.w, S.petLevel > 2 ? GIFT.g : 0); return true;
+}
+const rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1)), pick = a => a[rnd(0, a.length - 1)];
+function makeProblem(z) {
+  const plus = Math.random() < .5; let a, b, c;
+  if (z == 1) { if (plus) { a = rnd(1, 19); b = rnd(1, 20 - a); } else { a = rnd(2, 20); b = rnd(1, a - 1); } }
+  if (z == 2) { if (plus) { a = rnd(11, 88); b = rnd(11, 99 - a); } else { a = rnd(16, 99); b = rnd(11, a - 5); } }
+  if (z < 3) { const n = plus ? a + b : a - b, d = z == 1 ? 1 : 10; return { text: `${a} ${plus ? '+' : '−'} ${b}`, ans: n, smart: [n - d, n + d] }; }
+  a = rnd(2, 9); b = rnd(2, 9); c = rnd(1, 9);
+  if (z == 3) return plus ? { text: `${a} × ${b}`, ans: a * b, smart: [a * (b - 1), a * (b + 1), (a - 1) * b, (a + 1) * b] } : { text: `${a * b} : ${b}`, ans: a, smart: [a - 1, a + 1] };
+  const k = rnd(1, 3);
+  if (k == 3) { a = rnd(1, 9); b = rnd(1, 10 - a); c = rnd(2, 9); return { text: `(${a} + ${b}) × ${c}`, ans: (a + b) * c, smart: [a + b * c, (a + b - 1) * c, (a + b + 1) * c] }; }
+  if (k == 1) return { text: `${a} × ${b} + ${c}`, ans: a * b + c, smart: [a * (b + c), a * b, a * b - c] };
+  return a * b - c < 1 ? makeProblem(4) : { text: `${a} × ${b} − ${c}`, ans: a * b - c, smart: [a * (b - c), a * b, a * b + c] };
+}
+function makeChoices({ ans, smart }) {
+  const gap = Math.max(12, Math.round(ans * .4)), ok = v => v >= 0 && v != ans && Math.abs(v - ans) <= gap;
+  const near = [1, 2, 3, 4, 10].flatMap(d => [ans - d, ans + d]).filter(ok), good = [...new Set(smart)].filter(ok), out = [ans];
+  const below = Math.min(rnd(0, 2), near.filter(v => v < ans).length);
+  for (let i = 0; i < 2; i++) { const f = l => l.filter(v => (i < below ? v < ans : v > ans) && !out.includes(v)), s = f(good), n = f(near); out.push(pick(s.length && (Math.random() < .6 || !n.length) ? s : n)); }
+  for (let i = 2; i; i--) { const j = rnd(0, i); [out[i], out[j]] = [out[j], out[i]]; } return out;
+}
+
+/* ===== 6. LƯỢT CHƠI ===== */
+const stones = [...document.querySelectorAll('.st')];
+function start() {
+  closeModal(); const z = S.selectedZone, p = S.paceTier;
+  R = { z, p, Z: ZONES[z - 1], P: PACE[p - 1], free: !!PACE[p - 1].free, done: 0, clock: RUN, left: 1, max: 1, steps: 0, combo: 0, top: 0, score: 0, fast: 0, lily: PACE[p - 1].lily, sh: false, shN: 0, ch: 0, ice: 0, iced: false, wait: 0, dead: false, got: { berries: 0, wood: 0, crystals: 0 }, miss: [], seen: [], tut: !Object.keys(S.best).length };
+  $('app').classList.add('play'); $('items').hidden = true; $('stage').dataset.z = z; scene(); $('pet').innerHTML = pet(S.petLevel, S.skin) + '<div id="bub" hidden></div>'; $('base').innerHTML = baseStone; sfx('tap'); next();
+}
+function next() {
+  const q = S.reviewQueue[R.z], old = q.filter(x => !R.seen.includes(x.text));
+  let p; if (old.length && Math.random() < .25) p = pick(old); else { const d = daily(), g = GOALS[d.id], aim = !d.done && g.z == R.z && Math.random() < .3; let i = 0; do p = makeProblem(R.z); while (R.seen.includes(p.text) || aim && !g.hit(p.text, d.k) && ++i < 300); }
+  R.seen = [p.text, ...R.seen].slice(0, 5); R.q = p; R.opts = makeChoices(p);
+  const rush = R.free ? 0 : Math.min(5, Math.floor(R.steps / 6)); R.rush = rush; R.max = R.left = R.P.t * R.Z.k * (1 - .06 * rush); R.ice = 0; R.iced = false;
+  $('q').textContent = p.text; stones.forEach((b, i) => { b.className = 'st'; b.innerHTML = stone + `<span class="num">${R.opts[i]}</span>`; b.setAttribute('aria-label', `${T('Đá|Stone')} ${i + 1}: ${R.opts[i]}`); move(b, [{ opacity: 0, transform: 'translate(-50%,-95%) scale(.8)' }, { opacity: 1, transform: 'translate(-50%,-50%)' }], 170); });
+  $('msg').textContent = R.free && !R.steps ? T('Chạm vào hòn đá có đáp án đúng. Cứ thong thả nhé.|Tap the stone with the right answer. Take your time.') : R.tut && !R.steps ? T('Chạm vào hòn đá có đáp án đúng. Câu này chưa tính giờ.|Tap the stone with the right answer. This one is not timed.') : rush ? `${T('Nước xiết bậc|Rapids level')} ${rush}` : T(R.Z.n);
+  if (R.goal) { $('msg').textContent = R.goal; R.goal = ''; }
+  phase = 'play'; hud();
+}
+function answer(i) {
+  if (phase == 'reveal' && R.wait < R.full - .65) { R.wait = 0; return; } if (phase != 'play') return;
+  const hit = i >= 0 && R.opts[i] == R.q.ans, q = S.reviewQueue[R.z], qi = q.findIndex(x => x.text == R.q.text);
+  R.done++; if (!hit) { track(R.q.text, false);
+    if (qi < 0) { q.push({ ...R.q, correct: 0 }); if (q.length > 20) q.shift(); } else q[qi].correct = 0;
+    R.miss.push(`${R.q.text} = ${R.q.ans}`); if (i >= 0) stones[i].classList.add('no'); stones[R.opts.indexOf(R.q.ans)].classList.add('ok');
+    $('q').textContent = `${R.q.text} = ${R.q.ans}`; let m;
+    if (R.sh) { R.sh = false; R.shN = 0; m = T('Khiên đã đỡ giúp bạn, combo vẫn giữ nguyên!|Your shield took it, combo kept!'); sfx('shield'); }
+    else if (R.free) { R.combo = R.shN = 0; m = T('Không sao đâu, nhớ đáp án nhé!|No problem, remember this one!'); sfx('splash'); }
+    else if (R.lily) { R.lily--; R.combo = R.shN = 0; m = T('Lá sen đỡ bạn rồi. Nhớ đáp án nhé!|A lily pad caught you. Remember this one!'); sfx('splash'); }
+    else { R.dead = true; m = T('Lá sen đưa bạn vào bờ an toàn.|A lily pad carries you safely ashore.'); sfx('splash'); }
+    $('msg').textContent = m; R.wait = R.full = 2; phase = 'reveal'; move($('pet'), [{ transform: 'translateX(-50%)' }, { transform: 'translate(-50%,18px) scale(1.06,.86)' }, { transform: 'translateX(-50%)' }], 420); save(); return hud();
+  }
+  if (qi >= 0 && ++q[qi].correct >= 2) q.splice(qi, 1);
+  const { Z, P } = R, p = R.free ? 1 : R.p, r = R.left / R.max, base = 100 * R.z, quick = !R.free && r >= .6 && !R.iced && !(R.tut && !R.steps);
+  const pts = Math.round((base + (quick ? Math.round(base * .6 * r) : 0)) * (P.m + .25 * R.rush + (!R.free && R.clock <= 15 ? .5 : 0)) * (1 + .05 * Math.min(R.combo, 20)));
+  R.score += pts; R.steps++; R.combo++; R.top = Math.max(R.top, R.combo); if (quick) R.fast++; const c = R.combo;
+  let g = 0, w = 0; if (c >= 3) { w = (p == 1 ? Z.w : p == 2 ? Z.w + 2 : 2 * Z.w + 2) * (S.petLevel > 3 ? 2 : 1); if (c % 3 == 0) g += Z.g; } if (p == 3 && c % 5 == 0) g++;
+  gain(p == 1 ? Z.b : p == 2 ? Z.b + 1 : Math.max(Z.b + 2, 2 * Z.b), w, g);
+  if (S.petLevel > 1 && !R.sh && ++R.shN >= 5) { R.sh = true; R.shN = 0; sfx('shield'); } if (S.petLevel > 2) R.ch = Math.min(6, R.ch + 1);
+  if (track(R.q.text, true)) { sfx('evolve'); $('msg').textContent = R.goal = T('Đạt mục tiêu hôm nay! Quà đã vào túi.|Daily goal done! Your gift is in the bag.'); } else sfx(c >= 3 ? 'combo' : 'jump'); float(`+${fmt(pts)}`, quick ? T('Nhanh!|Quick!') : c >= 3 && c % 3 == 0 ? `Combo ${c}` : '');
+  // đá được chọn trôi về dưới chân thú, giống như máy quay chạy theo cú nhảy
+  const A = stones[i].getBoundingClientRect(), B = $('base').getBoundingClientRect(), o = { fill: 'forwards' };
+  R.an = [move(stones[i], [{ transform: 'translate(-50%,-50%)' }, { transform: `translate(calc(-50% + ${B.x + B.width / 2 - A.x - A.width / 2}px),calc(-50% + ${B.y + B.height / 2 - A.y - A.height / 2}px)) scale(${B.width / A.width})` }], 320, o),
+    ...stones.filter((_, j) => j != i).map(s => move(s, [{ opacity: 1 }, { opacity: 0, transform: 'translate(-50%,120%)' }], 300, o)), move($('base'), [{ transform: 'translateX(-50%)', opacity: 1 }, { transform: 'translate(-50%,120%)', opacity: 0 }], 260, o),
+    move($('pet'), [{ transform: 'translateX(-50%)' }, { transform: 'translate(-50%,-85px) scale(.94,1.08)', offset: .5 }, { transform: 'translate(-50%,0) scale(1.1,.88)', offset: .9 }, { transform: 'translateX(-50%)' }], 340)];
+  stones[i].querySelector('span').style.opacity = 0; R.wait = .34; phase = 'hop'; save(); hud();
+}
+function gain(b, w, g) { for (const [k, v] of [['berries', b], ['wood', w], ['crystals', g]]) { S[k] += v; R.got[k] += v; } }
+function float(a, b) { const e = document.createElement('div'); e.className = 'fl num'; e.textContent = b ? `${a} ${b}` : a; $('play').append(e); (move(e, [{ transform: 'translate(-50%,0)', opacity: 1 }, { transform: 'translate(-50%,-90px)', opacity: 0 }], 850) || { }).onfinish = () => e.remove(); if (calm.matches) setTimeout(() => e.remove(), 600); }
+function ice() { if (phase == 'play' && R.ch >= 6 && S.petLevel > 2) { R.ch = 0; R.ice = 5; R.iced = true; sfx('freeze'); hud(); } }
+function hud() {
+  $('score').textContent = fmt(R.score); $('combo').hidden = R.combo < 2; $('combo').textContent = `Combo ${R.combo}`; $('combo').style.paddingLeft = '13px';
+  $('bub').hidden = !R.sh; $('ice').hidden = S.petLevel < 3 || R.free; $('ice').classList.toggle('full', R.ch >= 6); $('ice').style.setProperty('--p', R.ch / 6 * 100 + '%'); $('ice').firstChild.innerHTML = R.ch >= 6 ? T('Đóng băng|Freeze') : `<b style="font-size:18px">${R.ch}/6</b>${T('băng|ice')}`; $('ice').setAttribute('aria-label', `${T('Đóng băng đá|Freeze the stone')}, ${R.ch}/6`);
+  $('stat').innerHTML = `${R.free ? '' : `<div class="pill num">${ic('leaf')}${R.lily}</div>`}<div class="pill num">${ic('berry')}${R.got.berries}</div>`; gauge();
+}
+let lastC = '';
+function gauge() {
+  if (R.free) { $('clock').textContent = lastC = `${Math.min(FREE_N, R.done + (phase == 'play'))}/${FREE_N}`; $('clock').classList.remove('hot'); $('tbar').className = ''; $('tbar').firstChild.style.transform = `scaleX(${R.done / FREE_N})`; $('base').className = ''; return setMood($('pet'), phase == 'reveal' ? 'w' : phase == 'hop' || R.combo > 2 ? 'h' : ''); }
+  const r = Math.max(0, R.left / R.max), hot = R.clock <= 15, s = Math.ceil(R.clock), t = hot ? Math.max(0, R.clock).toFixed(1).replace('.', T(',|.')) : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  if (t != lastC) { $('clock').textContent = lastC = t; $('clock').classList.toggle('hot', hot); }
+  $('tbar').firstChild.style.transform = `scaleX(${r})`; $('tbar').className = R.ice > 0 ? 'ice' : r <= .32 ? 'low' : r <= .6 ? 'mid' : ''; $('base').className = r <= .32 && phase == 'play' && R.ice <= 0 ? 'shake' : ''; setMood($('pet'), phase == 'reveal' || phase == 'play' && r <= .32 && R.ice <= 0 ? 'w' : phase == 'hop' || R.combo > 2 ? 'h' : ''); $('crack')?.setAttribute('opacity', (.08 + (1 - r) * .92).toFixed(2));
+}
+let then = 0;
+function tick(now) {
+  const dt = Math.min(.25, (now - then) / 1000); then = now;
+  if (R && phase == 'play' && !R.free && !(R.tut && !R.steps)) {
+    const was = R.clock; R.clock -= dt; if (R.ice > 0) R.ice -= dt; else R.left -= dt;
+    if (was > 15 && R.clock <= 15) { sfx('sprint'); $('msg').textContent = T('Nước rút! Điểm được cộng thêm hệ số.|Final sprint! Bonus score multiplier.'); }
+    if (R.clock <= 0) finish(true); else { gauge(); if (R.left <= 0) answer(-1); }
+  } else if (R && (phase == 'hop' || phase == 'reveal') && (R.wait -= dt) <= 0) { if (R.dead) finish(false); else if (R.free && R.done >= FREE_N) finish(true); else { clearAnim(); next(); } }
+  requestAnimationFrame(tick);
+}
+const clearAnim = () => { R.an?.forEach(a => a?.cancel()); R.an = null; };
+function pause() { if (!R || !['play', 'hop', 'reveal'].includes(phase)) return; clearAnim(); phase = 'pause'; $('q').textContent = '…';
+  modal(`<h2>${T('Tạm dừng|Paused')}</h2><p>${T('Khi chơi tiếp, bạn sẽ có một phép tính mới.|You get a fresh question when you continue.')}</p><button class="go" data-a="resume">${T('Chơi tiếp|Continue')}</button><button class="alt" data-a="quit">${T('Kết thúc lượt, giữ phần thưởng|End run, keep rewards')}</button>`); }
+function resume() { if (phase != 'pause') return; closeModal(); if (R.dead) return finish(false); if (R.free && R.done >= FREE_N) return finish(true); phase = 'count'; stones.forEach(s => s.innerHTML = stone); let n = 3; const run = R, f = () => { if (R !== run || phase != 'count') return; if (!n) return next(); $('q').textContent = n--; sfx('tap'); setTimeout(f, 700); }; f(); }
+const today = (d = new Date()) => { return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-'); };
+function streak() {
+  const t = today(), u = s => Date.UTC(...s.split('-').map((x, i) => x - (i == 1))), d = S.lastPlayedDate ? Math.round((u(t) - u(S.lastPlayedDate)) / 864e5) : null;
+  if (d !== null && d <= 0) return; const need = d === null ? 0 : d - 1;
+  if (d !== null && need <= S.restLeaves) { S.restLeaves -= need; S.streakDays++; } else S.streakDays = 1;
+  if (S.streakDays % 7 == 0) S.restLeaves = Math.min(2, S.restLeaves + 1); S.lastPlayedDate = t;
+}
+function finish(win) {
+  clearAnim(); phase = 'over'; const { Z, z, p } = R; let chest = win && R.steps > 0;
+  if (chest) { R.score += Math.round(.15 * R.score); gain(2 + Z.b, (3 + 2 * Z.w) * (S.petLevel > 3 ? 2 : 1), z > 2 || p == 3 ? 1 : 0); }
+  const k = `${z}-${p}`, old = S.best[k] || { score: 0, steps: 0 }, rec = R.score > old.score; if (R.steps) { S.best[k] = { score: Math.max(old.score, R.score), steps: Math.max(old.steps, R.steps) }; streak(); } save(); sfx(win ? 'finish' : 'splash');
+  const g = R.got, miss = [...new Set(R.miss)];
+  modal(`${pet(S.petLevel, S.skin, win ? 'h' : '')}<h2>${T(R.free && win ? 'Hoàn thành!|All done!' : win ? 'Về bờ đích!|You made it!' : 'Vào bờ an toàn|Safely ashore')}</h2><div><div class="big num">${fmt(R.score)}</div>${rec && R.steps ? T('Kỷ lục mới!|New record!') : `${T('Kỷ lục|Best')}: ${fmt(S.best[k]?.score || 0)}`}</div>
+   <p>${R.steps} ${T('bước đúng, combo dài nhất|right, longest combo')} ${R.top}, ${R.free ? `${miss.length} ${T('câu cần nhớ lại|to review')}` : `${R.fast} ${T('lần phản xạ nhanh|quick answers')}`}${chest ? T('. Đã cộng Rương Về Đích|. Finish chest added') : ''}.</p><div class="got num"><span>${ic('berry')}+${g.berries}</span><span>${ic('wood')}+${g.wood}</span>${g.crystals ? `<span>${ic('gem')}+${g.crystals}</span>` : ''}</div>
+   ${miss.length ? `<div class="miss">${T('Cùng nhớ lại nhé|Worth remembering')}<br>${miss.map(m => `<b>${esc(m)}</b>`).join('')}</div>` : ''}<button class="go" data-a="start">${T('Nhảy tiếp|Hop again')}</button><button class="alt" data-a="gohome">${T('Về Tổ Ấm|Go to the nest')}${ready() ? `<span class="dot">${T('Nâng cấp!|Upgrade!')}</span>` : ''}</button>`);
+}
+function leave(t) { R = null; phase = 'idle'; $('app').classList.remove('play'); closeModal(); show(t); }
+
+/* ===== 7. TỔ ẤM VÀ MÀN CHÍNH ===== */
+const need = () => S.petLevel < 4 ? XP[S.petLevel] - S.petXp : S.bondLevel < 10 ? BOND - S.bondXp : 0;
+const canBuy = k => { const t = S.home[k]; return t < 3 && S.wood >= HOME[k].w[t] && (t < 2 || S.crystals >= HOME[k].g); };
+const ready = () => need() > 0 && S.berries >= need() || Object.keys(HOME).some(canBuy);
+function show(t) { tab = t; $('stage').dataset.z = t == 'home' ? 1 : S.selectedZone; scene(); render(); }
+const goalRow = () => { const d = daily(), n = GOALS[d.id].n; return `<div class="goal ${d.done ? 'ok' : ''}"><span><b>${T('Hôm nay|Today')}:</b> ${goalText()}</span><b>${d.done ? T('Xong!|Done!') : `${d.n}/${n}`}</b><div class="bar"><i style="width:${d.n / n * 100}%"></i></div></div>`; };
+function render() {
+  const f = document.activeElement?.dataset?.a, on = (c) => `aria-pressed="${!!c}"`;
+  $('top').innerHTML = [['berry', S.berries, T('Quả Mọng|Berries')], ['wood', S.wood, T('Xu Gỗ|Wood Coins')], ['gem', S.crystals, T('Tinh Thể|Crystals')]].map(([i, v, n]) => `<div class="pill num" title="${n}">${ic(i)}${fmt(v)}</div>`).join('') + `<button class="rb" data-a="menu" aria-label="${T('Cài đặt|Settings')}">${ic('gear')}</button><button class="rb lang" data-a="lang" aria-label="${T('Switch to English|Chuyển sang tiếng Việt')}">${T('EN|VI')}</button>`;
+  document.documentElement.lang = S.lang; document.title = $('title').textContent = T('Bước Nhảy Trí Tuệ|Cozy Math Hopper'); $('app').classList.toggle('home', tab == 'home' && !R); document.querySelector('[data-a=pause]').ariaLabel = T('Tạm dừng|Pause'); $('play').ariaLabel = T('Lượt chơi|Run');
+  $('title').hidden = tab == 'home'; $('items').hidden = tab != 'home'; $('say').hidden = true;
+  $('hero').innerHTML = `<button data-a="poke" aria-label="${T('Chạm vào|Pet')} ${T(PETS[S.petLevel - 1].n)}"><div class="bob">${pet(S.petLevel, S.skin)}</div></button>${tab == 'home' ? '' : stone}`;
+  $('items').innerHTML = Object.keys(HOME).map(k => `<div class="it" style="position:absolute" data-k="${k}">${itemSvg(k, S.home[k])}</div>`).join(''); $('items').style.inset = 0;
+  const tabs = `<div class="tabs"><button data-a="river" ${on(tab == 'river')}>${T('Suối Toán Học|Math Stream')}</button><button data-a="home" ${on(tab == 'home')}>${T('Tổ Ấm|Nest')}${ready() ? `<span class="dot">${T('Nâng cấp!|Upgrade!')}</span>` : ''}</button></div>`;
+  if (tab == 'river') { const b = S.best[`${S.selectedZone}-${S.paceTier}`];
+    $('sheet').innerHTML = tabs + `<div class="zones">${ZONES.map((z, i) => `<button data-a="z${i + 1}" ${on(S.selectedZone == i + 1)} ${i >= S.petLevel ? 'disabled' : ''}>${T(z.n)}<small>${i >= S.petLevel ? `${T('Mở khi thú đạt cấp|Unlocks at pet level')} ${i + 1}` : T(z.d)}</small></button>`).join('')}</div>
+     <div class="pace">${[3, 0, 1, 2].map(i => [PACE[i], i]).map(([p, i]) => `<button data-a="p${i + 1}" ${on(S.paceTier == i + 1)}>${T(p.n)}<small>${p.free ? `${FREE_N} ${T('câu|questions')}` : `${fmt(p.t * ZONES[S.selectedZone - 1].k, { maximumFractionDigits: 1 })} ${T('giây|sec')}`}<br>${T('điểm|score')} ×${fmt(p.m)}</small></button>`).join('')}</div>
+     <button class="go" data-a="start">${T('Bắt đầu nhảy|Start hopping')}</button>${goalRow()}<p class="note">${b ? `${T('Kỷ lục ở đây|Best here')}: ${fmt(b.score)} ${T('điểm|points')}, ${b.steps} ${T('bước|hops')}` : S.paceTier == 4 ? T('Không giới hạn thời gian, sai không mất lượt|No timer, and mistakes never end the run') : `${T('Mỗi lượt 75 giây, lá sen dự phòng|75 seconds a run, spare lily pads')}: ${PACE[S.paceTier - 1].lily}`}${S.streakDays ? `. ${T('Chuỗi ngày|Day streak')}: ${S.streakDays}` : ''}</p>`;
+  } else { const n = need(), L = S.petLevel, lo = XP[L - 1], pc = L < 4 ? (S.petXp - lo) / (XP[L] - lo) : S.bondLevel > 9 ? 1 : S.bondXp / BOND, st = Object.values(S.home).reduce((a, b) => a + b, 0);
+    $('sheet').innerHTML = tabs + `<div class="feed"><b>${T(PETS[L - 1].n)}, ${T('cấp|level')} ${L}${S.bondLevel ? `, ${T('thân thiết|bond')} ${S.bondLevel}` : ''}</b><button class="go" data-a="feed" ${S.berries && n ? '' : 'disabled'}>${T('Cho ăn|Feed')}${n && S.berries ? ` ${Math.min(n, S.berries)}` : ''}</button><div><div class="bar"><i style="width:${pc * 100}%"></i></div><small style="font-size:13px;color:var(--dim)">${n ? `${T('Còn|Needs')} ${n} ${T('quả nữa|more berries')} ${T(L < 4 ? 'để tiến hóa|to evolve' : 'để thêm màu mới|for a new color')}` : T('Đã thân thiết tối đa|Bond is at its highest')}</small></div></div>
+     ${S.bondLevel ? `<div class="skins">${[-1, ...SKINS.keys()].slice(0, S.bondLevel + 1).map(i => `<button data-a="k${i}" ${on(S.skin == i)} aria-label="${T('Màu|Color')} ${i + 2}" style="background:hsl(${i < 0 ? PETS[L - 1].h : SKINS[i]} 62% 58%)"></button>`).join('')}</div>` : ''}
+     <p style="margin:0 0 8px;font-size:15px">${T('Độ ấm cúng|Coziness')} ${st}/12 ${T('sao|stars')}</p><div class="rows">${Object.entries(HOME).map(([k, h]) => { const t = S.home[k]; return `<div class="row"><div><b>${T(h.t[Math.min(t, 2)])}</b><small>${T(h.n)}, ${t}/3 ${T('sao|stars')}</small></div><button data-a="b${k}" ${canBuy(k) ? '' : 'disabled'}>${t < 3 ? `${ic('wood')}${h.w[t]}${t == 2 ? ic('gem') + h.g : ''}` : T('Hoàn mỹ|Complete')}</button></div>`; }).join('')}</div>`; }
+  if (f) document.querySelector(`#sheet [data-a="${f}"]`)?.focus({ preventScroll: true });
+}
+function feed() {
+  const n = Math.min(need(), S.berries); if (!n) return; S.berries -= n; sfx('jump');
+  if (S.petLevel < 4) { S.petXp += n; if (S.petXp >= XP[S.petLevel]) { S.petLevel++; S.selectedZone = S.petLevel; const P = PETS[S.petLevel - 1]; sfx('evolve'); modal(`${pet(S.petLevel, S.skin, 'h')}<h2>${T(P.n)}</h2><p>${T(P.s)}</p><p>${T('Vùng mới đã mở|New place unlocked')}: <b>${T(ZONES[S.petLevel - 1].n)}</b></p><button class="go" data-a="river">${T('Đi khám phá|Go explore')}</button><button class="alt" data-a="close">${T('Ở lại Tổ Ấm|Stay in the nest')}</button>`); } }
+  else { S.bondXp += n; if (S.bondXp >= BOND) { S.bondXp = 0; S.skin = S.bondLevel++; sfx('evolve'); } }
+  save(); render(); move($('hero').firstChild, [{ transform: 'none' }, { transform: 'translateY(-26px)' }, { transform: 'none' }], 380);
+}
+function buy(k) { if (!canBuy(k)) return; const t = S.home[k]; S.wood -= HOME[k].w[t]; if (t == 2) S.crystals -= HOME[k].g; S.home[k]++; save(); sfx('buy'); render(); move(document.querySelector(`.it[data-k=${k}]`), [{ transform: 'scale(.6)' }, { transform: 'scale(1.12)' }, { transform: 'none' }], 420); }
+let sayT; function say(t) { $('say').textContent = t; $('say').hidden = false; clearTimeout(sayT); sayT = setTimeout(() => $('say').hidden = true, 2600); }
+let from; function modal(h) { if ($('modal').hidden) from = document.activeElement; $('modal').innerHTML = `<div class="box" role="dialog" aria-modal="true">${h}</div>`; $('modal').hidden = false; $('app').inert = true; $('modal').querySelector('.go,button')?.focus({ preventScroll: true }); $('modal').scrollTop = 0; }
+function closeModal() { $('modal').hidden = true; $('app').inert = false; from?.isConnected && from.focus?.({ preventScroll: true }); }
+function parent() { // trang phụ huynh: đọc từ S.stats, S.days, S.reviewQueue
+  const all = Object.values(S.days).reduce((a, d) => a + d[0] + d[1], 0), bar = (n, [a, b]) => { const p = Math.round(a / (a + b) * 100); return `<div class="ln"><span>${n}</span><div class="bar"><i class="${p < 80 ? 'lo' : ''}" style="width:${p}%"></i></div><span>${p}% (${a}/${a + b})</span></div>`; };
+  const sk = Object.keys(SKILL).filter(k => S.stats[k]), tb = [2, 3, 4, 5, 6, 7, 8, 9].filter(k => S.stats[k]), rate = k => S.stats[k][0] / (S.stats[k][0] + S.stats[k][1]);
+  const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [d.toLocaleDateString(S.lang == 'en' ? 'en-US' : 'vi-VN', { weekday: 'short' }), S.days[today(d)]?.[0] || 0]; }), top = Math.max(1, ...days.map(d => d[1]));
+  const weak = [...sk.filter(k => k != 'mul' || !tb.length), ...tb].filter(k => S.stats[k][0] + S.stats[k][1] >= 8 && rate(k) < .85).sort((a, b) => rate(a) - rate(b))[0], name = k => SKILL[k] ? T(SKILL[k]).toLowerCase() : `${T('bảng nhân|the times table of')} ${k}`;
+  const rev = Object.values(S.reviewQueue).flat().slice(-12);
+  modal(`<h2>${T('Dành cho phụ huynh|For parents')}</h2>` + (all || sk.length ? `<p>${weak ? `${T('Nên luyện thêm|Worth more practice')}: <b>${name(weak)}</b>. ${T('Thử chế độ Thong thả để bé có thời gian nghĩ.|Try Untimed so your child has time to think.')}` : T('Chưa thấy phần nào yếu rõ rệt. Cần ít nhất 8 câu mỗi loại để nhận xét.|No clear weak spot yet. It takes at least 8 questions of a kind to tell.')}</p>
+    <h3>${T('Câu đúng trong 7 ngày|Right answers, last 7 days')}</h3><div class="wk">${days.map(([d, n]) => `<div>${n || ''}<i style="height:${n / top * 72}px"></i>${d}</div>`).join('')}</div>
+    <h3>${T('Tỷ lệ đúng theo phép tính|Accuracy by operation')}</h3><div>${sk.map(k => bar(T(SKILL[k]), S.stats[k])).join('')}</div>
+    ${tb.length ? `<h3>${T('Bảng nhân|Times tables')}</h3><div>${tb.map(k => bar(`× ${k}`, S.stats[k])).join('')}</div>` : ''}
+    ${rev.length ? `<h3>${T('Đang chờ ôn lại|Waiting for review')}</h3><div class="miss">${rev.map(q => `<b>${esc(q.text)} = ${q.ans}</b>`).join('')}</div>` : ''}` : `<p>${T('Chơi một lượt rồi quay lại đây để xem bé làm tốt phần nào và hay sai ở đâu.|Play a run, then come back to see strengths and common mistakes.')}</p>`) +
+    `<p style="font-size:14px;color:var(--dim)">${T('Số liệu chỉ lưu trên thiết bị này, không gửi đi đâu.|These numbers stay on this device and are sent nowhere.')}</p><button class="go" data-a="close">${T('Xong|Done')}</button>`);
+  $('modal').firstChild.classList.add('rep');
+}
+let wipe = false;
+function menu(msg = '') { modal(`<h2>${T('Cài đặt|Settings')}</h2><button class="alt" data-a="lang">${T('Ngôn ngữ: Tiếng Việt|Language: English')}</button><button class="alt" data-a="sound">${T('Âm thanh|Sound')}: ${T(S.soundOn ? 'đang bật|on' : 'đang tắt|off')}</button><button class="alt" data-a="parent">${T('Dành cho phụ huynh|For parents')}</button><label for="code">${T('Mã lưu game: chép lại để giữ hoặc chuyển sang máy khác|Save code: copy it to keep it or move to another device')}</label><textarea id="code" spellcheck="false">${esc(JSON.stringify(S))}</textarea><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="alt" data-a="copy">${T('Chép mã|Copy code')}</button><button class="alt" data-a="load">${T('Nạp mã đã dán|Load pasted code')}</button></div>
+  ${DEBUG ? `<button class="alt" data-a="gift">${T('Chơi thử: tặng tài nguyên|Testing: free resources')}</button>` : ''}<button class="alt" data-a="wipe" style="color:var(--coral)">${T(wipe ? 'Bấm lần nữa để xóa hết|Tap again to erase everything' : 'Chơi lại từ đầu|Start over')}</button><p role="status">${msg}</p><button class="go" data-a="close">${T('Xong|Done')}</button>`); }
+
+/* ===== 8. ĐIỀU KHIỂN ===== */
+const ACT = { parent, start, pause, resume, ice, menu, feed, quit: () => finish(false), river: () => { closeModal(); show('river'); }, home: () => show('home'), gohome: () => leave('home'),
+  close: () => { closeModal(); render(); }, poke: () => { sfx('jump'); setMood($('hero'), 'h'); setTimeout(() => setMood($('hero'), ''), 1500); say(T(pick(PETS[S.petLevel - 1].say))); move($('hero').firstChild, [{ transform: 'none' }, { transform: 'translateY(-22px)' }, { transform: 'none' }], 340); },
+  lang: () => { const open = !$('modal').hidden; S.lang = S.lang == 'en' ? 'vi' : 'en'; save(); render(); if (open) menu(); }, sound: () => { S.soundOn = !S.soundOn; save(); sfx('tap'); menu(); }, gift: () => { S.berries += 200; S.wood += 500; S.crystals += 20; save(); render(); menu(T('Đã tặng 200 quả, 500 gỗ, 20 tinh thể.|Added 200 berries, 500 wood, 20 crystals.')); },
+  copy: () => { const c = $('code'); c.select(); navigator.clipboard?.writeText(c.value).then(() => menu(T('Đã chép mã.|Code copied.')), () => menu(T('Hãy bôi đen mã rồi chép thủ công.|Select the code and copy it by hand.'))); },
+  load: () => { try { S = clean(JSON.parse($('code').value)); save(); show(tab); menu(T('Đã nạp mã lưu.|Save loaded.')); } catch { menu(T('Mã không hợp lệ, dữ liệu cũ vẫn còn nguyên.|That code is not valid. Your save is unchanged.')); } },
+  wipe: () => { if (!wipe) { wipe = true; menu(); } else { wipe = false; const lang = S.lang; S = { ...fresh(), lang }; save(); show('river'); menu(T('Đã bắt đầu lại từ đầu.|Started over.')); } } };
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const a = b.dataset.a; if (a != 'wipe') wipe = false;
+  if (a.startsWith('st') && a.length == 3) return answer(+a[2]); if (/^z\d$/.test(a)) { S.selectedZone = +a[1]; save(); return show('river'); } if (/^p[1-4]$/.test(a)) { S.paceTier = +a[1]; save(); return render(); }
+  if (/^k-?\d$/.test(a)) { S.skin = +a.slice(1); save(); return render(); } if (a[0] == 'b' && HOME[a.slice(1)]) return buy(a.slice(1)); ACT[a]?.(); });
+const KEYS = { 1: 0, 2: 1, 3: 2, ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2 };
+document.addEventListener('keydown', e => { if (e.target.tagName == 'TEXTAREA') return; const open = !$('modal').hidden;
+  if (R && !open && (e.key in KEYS || e.key == ' ')) { e.preventDefault(); if (e.repeat) return; return e.key == ' ' ? ice() : answer(KEYS[e.key]); }
+  if (e.key == 'Escape') { if (R && !open) pause(); else if (phase == 'pause') resume(); else if (phase == 'over') leave('river'); else if (open) ACT.close(); }
+  if (e.key == 'Enter' && !e.repeat && !open && !R && tab == 'river' && !document.activeElement?.closest('button')) { e.preventDefault(); start(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (phase == 'count') phase = 'play'; pause(); } }); addEventListener('blur', () => { if (phase == 'count') phase = 'play'; pause(); });
+
+const boot = d => { if (d?.S) try { S = clean(d.S); tab = d.tab == 'home' ? 'home' : 'river'; } catch {} show(tab); requestAnimationFrame(t => { then = t; tick(t); }); };
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, tab })); hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+}
+</script></body></html>
