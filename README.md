@@ -14,10 +14,11 @@ A cozy mental-math game for primary-school children. Solve a question, hop to th
 
 - Four areas, from addition up to 20 to two-step expressions, and three speeds plus an untimed mode
 - Mistakes are safe: the game shows the right answer, and the question comes back later for review
-- A pet that evolves through four forms and reacts to how you play
-- A daily goal, a day streak with rest days, and twelve pieces of furniture
+- A pet that grows with every berry, evolves through four forms and reacts to how you play
+- Twelve outfits to earn and wear, and a nest where the pet uses the furniture you buy
+- A daily goal and a day streak with rest days
 - A report for parents: accuracy by operation and by times table
-- Touch, mouse and keyboard controls, night colors, reduced-motion support
+- Touch, mouse, or three arrow keys printed on the stones plus Enter to start, night colors, reduced-motion support
 
 ## Technical notes
 
@@ -26,6 +27,11 @@ A cozy mental-math game for primary-school children. Solve a question, hop to th
 - **Answer choices that resist guessing.** In the first design, the middle number was right about 56% of the time. The generator now picks the rank of the right answer evenly and builds wrong choices from real mistakes, such as a forgotten carry or the wrong order of operations.
 - **Economy balanced by simulation.** [`tools/balance_sim.py`](tools/balance_sim.py) showed that a fluent player could finish all content in about 5 runs. After rebalancing it takes about 17. Player speed and accuracy in the simulation are assumptions, not measured data.
 - **Saves are versioned and validated**, with import and export by code. Nothing leaves the device.
+
+## Changed after player feedback
+
+- **"Using the touchpad on a laptop is slow."** Keys already worked, but nothing on screen said so. The controls are now three arrow keys, printed on the stones, and Enter to start, so children have little to remember.
+- **"Rewards are not exciting, the character does not interact with them."** The pet now grows, wears outfits during runs, and walks over to sleep, swim or read with the furniture.
 
 ## Run it
 

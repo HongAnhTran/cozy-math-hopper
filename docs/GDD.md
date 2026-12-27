@@ -1,6 +1,6 @@
 # TÀI LIỆU THIẾT KẾ & BÀN GIAO GAME (GDD)
 **Tên dự án:** Bước Nhảy Trí Tuệ (*Cozy Math Hopper*)  
-**Phiên bản tài liệu:** 1.2 (thêm chế độ Thong Thả, mục tiêu mỗi ngày, trang phụ huynh, song ngữ; danh sách thay đổi ở Mục 10)  
+**Phiên bản tài liệu:** 1.3 (phím bấm hiện trên đá, trang phục, thú lớn dần, thú dùng nội thất; danh sách thay đổi ở Mục 10)  
 **Thể loại:** Giáo dục giải trí (*Edutainment*) / Luyện phản xạ tính nhẩm / Nuôi thú ảo thư giãn (*Cozy Virtual Pet*)  
 **Chế độ chơi:** Chơi đơn ngoại tuyến 100% (*Offline Single-player*)  
 **Nền tảng mục tiêu:** Web Browser (PC & Mobile), dễ dàng đóng gói lên Android / iOS (WebView, Unity hoặc Godot)
@@ -149,7 +149,7 @@ Người chơi dùng **Quả Mọng** tại màn hình Tổ Ấm để cho thú 
 | :---: | :--- | :---: | :---: | :---: | :--- |
 | **1** | **Trứng Mầm Xanh** | $0\text{ XP}$ | Mặc định | Vùng 1 | **Khởi Đầu Thuần Khiết:** Chưa có kỹ năng phụ trợ, Lá Sen Dự Phòng (Mục 3.2) che chở người chơi trong lúc làm quen nhịp nhảy. |
 | **2** | **Bé Rồng Nước** | $60\text{ XP}$ | $+60$ quả | Vùng 2 | **Khiên Bọt Nước (Bị động):** Cứ mỗi $5$ bước nhảy đúng liên tiếp khi chưa có khiên sẽ tự tạo lớp bong bóng bảo vệ $1$ lần chọn sai hoặc hết giờ. Tối đa giữ $1$ khiên; sau khi vỡ, đếm lại từ $0$. |
-| **3** | **Linh Thú Suối Nguồn** | $240\text{ XP}$ | $+180$ quả | Vùng 3 | **Đóng Băng Đá (Chủ động - Phím `Space` / Nút UI):** Tích đủ $6$ bước đúng để sạc đầy kỹ năng. Khi kích hoạt, đóng băng thanh thời gian đá nứt trong $5.0\text{ giây}$ để bình tĩnh tính toán. Đồng hồ lượt chơi **vẫn chạy**; bước đang đóng băng không nhận thưởng Phản Xạ. Hết tác dụng ngay khi nhảy. |
+| **3** | **Linh Thú Suối Nguồn** | $240\text{ XP}$ | $+180$ quả | Vùng 3 | **Đóng Băng Đá (Chủ động - Nút trên màn hình):** Tích đủ $6$ bước đúng để sạc đầy kỹ năng. Khi kích hoạt, đóng băng thanh thời gian đá nứt trong $5.0\text{ giây}$ để bình tĩnh tính toán. Đồng hồ lượt chơi **vẫn chạy**; bước đang đóng băng không nhận thưởng Phản Xạ. Hết tác dụng ngay khi nhảy. |
 | **4** | **Rồng Thông Thái** | $600\text{ XP}$ | $+360$ quả | Vùng 4 | **Hào Quang Thông Thái (Nội tại):** Nhân đôi ($2\times$) sản lượng Xu Gỗ nhận được từ chuỗi Combo và Rương Về Đích ở tất cả các vùng đất. |
 ### 5.1. Bậc Thân Thiết (sau Cấp 4)
 Thú đạt Cấp 4 vẫn ăn được: mỗi $150$ Quả Mọng tăng $1$ **Bậc Thân Thiết**, tối đa $10$ bậc. Mỗi bậc mở một phần thưởng chỉ để ngắm, dùng lại đồ họa sẵn có: đổi màu thú, hiệu ứng khi nhảy, lời thoại hoặc điệu nhảy ở Tổ Ấm. Không tăng sức mạnh.
@@ -170,6 +170,20 @@ Thú đạt Cấp 4 vẫn ăn được: mỗi $150$ Quả Mọng tăng $1$ **B�
 | **4. Góc Tri Thức** (`study`) | **Bảng Gỗ Tập Đếm**<br>Chi phí: $60$ Xu Gỗ | **Kệ Sách Cổ Tích**<br>Chi phí: $180$ Xu Gỗ | **Đài Ngắm Sao Trí Tuệ**<br>Chi phí: $420$ Xu Gỗ + $20$ Tinh Thể |
 
 > **Tổng tài nguyên cần để hoàn thiện $100\%$ Tổ Ấm:** $2\,130$ Xu Gỗ và $64$ Tinh Thể Suối.
+### 6.0. Thú lớn dần, trang phục và dùng nội thất (v1.3)
+* **Lớn dần:** chiều cao tăng theo từng Quả Mọng: $20$ cm khi mới có trứng, thêm $25$ cm mỗi cấp, tới $95$ cm ở Cấp 4, rồi thêm $5$ cm mỗi Bậc Thân Thiết (tối đa $145$ cm). Hình thú to dần theo chiều cao ở mọi màn hình.
+* **Trang phục:** $12$ món cho $3$ chỗ đeo (mũ, cổ, lưng), mỗi chỗ mặc $1$ món. Mua xong mặc ngay; thú mặc cả khi nhảy suối và ở bảng tổng kết. Chỉ để ngắm, không tăng sức mạnh.
+
+| Mũ | Cổ | Lưng |
+| :--- | :--- | :--- |
+| Mũ Rơm: $15$ Gỗ | Khăn Len: $20$ Gỗ | Ba Lô: $35$ Gỗ |
+| Mũ Lưỡi Trai: $45$ Gỗ | Nơ Bướm: $50$ Gỗ | Áo Choàng: $80$ Gỗ |
+| Mũ Phù Thủy: $120$ Gỗ | Vòng Chuông: $90$ Gỗ | Chùm Bóng Bay: $100$ Gỗ |
+| Vương Miện: $200$ Gỗ + $8$ Tinh Thể | Huy Chương: $150$ Gỗ + $5$ Tinh Thể | Cánh Bướm: $160$ Gỗ + $4$ Tinh Thể |
+
+* **Dùng nội thất:** chạm vào một món (hoặc để thú tự đi dạo), thú sẽ tới ngủ, ngắm hoa, tắm hoặc học. Mỗi bậc nội thất có câu nói riêng.
+* **Bảng tổng kết lượt** giới thiệu món trang phục rẻ nhất chưa có và số Gỗ còn thiếu.
+
 ### 6.1. Cơ sở cân bằng (mô phỏng)
 Số lượt chơi (trung vị) để hoàn thành, mô phỏng $300$ hành trình mỗi nhóm, luôn chơi Thư Giãn ở vùng cao nhất đã mở:
 
@@ -204,10 +218,10 @@ Tốc độ và độ chính xác ở trên là **giả định**, chưa phải 
 ### 7.2. Hệ thống điều khiển đa thiết bị
 * **Cảm ứng / Chuột:** Chạm trực tiếp vào $1$ trong $3$ hòn đá để nhảy; bấm nút `Đóng Băng Đá` trên thanh kỹ năng; chạm vào thú ở Tổ Ấm để xem lời thoại ngẫu nhiên theo cấp độ.
 * **Bàn phím (PC/Laptop):**
-  * Phím `1` hoặc `ArrowLeft`: Nhảy Đá Trái.
-  * Phím `2` hoặc `ArrowUp`: Nhảy Đá Giữa.
-  * Phím `3` hoặc `ArrowRight`: Nhảy Đá Phải.
-  * Phím `Space`: Kích hoạt kỹ năng *Đóng Băng Đá* (khi đã sạc đủ $6/6$).
+  * **Chỉ ba phím mũi tên để nhảy**, in ngay dưới mỗi hòn đá trên máy tính. Ngoài ra chỉ có `Enter` để bắt đầu; không có phím nào khác để trẻ khỏi phải nhớ nhiều. Đóng Băng và Tạm dừng dùng nút trên màn hình.
+  * Phím `ArrowLeft`: Nhảy Đá Trái.
+  * Phím `ArrowUp`: Nhảy Đá Giữa.
+  * Phím `ArrowRight`: Nhảy Đá Phải.
   * Phím `Enter`: Bắt đầu nhanh lượt chơi mới từ màn hình chờ / màn hình tổng kết.
   * Chặn hành vi mặc định của trình duyệt với các phím trên (cuộn trang, bấm lại nút đang focus) và bỏ qua phím giữ lặp (`event.repeat`).
 * **Trợ năng:** Trạng thái đá phân biệt bằng cả vết nứt lẫn màu; tôn trọng `prefers-reduced-motion` (tắt rung lắc); vùng chạm mỗi hòn đá tối thiểu $64 \times 64$ px; số trên đá tối thiểu $28$ px.
@@ -243,6 +257,8 @@ Chuỗi ngày chỉ tính khi người chơi **kết thúc một lượt có ít
   "saveVersion": 2,
   "lang": "vi",
   "skin": -1,
+  "own": ["straw", "cape"],
+  "wear": { "hat": "straw", "back": "cape" },
   "stats": { "mul": [12, 1], "7": [4, 1] },
   "days": { "2026-12-27": [19, 1] },
   "daily": { "date": "2026-12-27", "id": 3, "k": 7, "n": 6, "done": false },
@@ -319,6 +335,8 @@ Chuỗi ngày chỉ tính khi người chơi **kết thúc một lượt có ít
 | 5, 6 | Tăng mốc XP và giá nội thất | Người chơi thạo hoàn thành toàn bộ v1.0 sau khoảng $5$ lượt |
 | 5.1 | Thêm Bậc Thân Thiết | Quả Mọng vô dụng sau Cấp 4 |
 | 8.1 | Streak tính theo lượt chơi, có Lá Nghỉ | Giảm áp lực; xử lý chỉnh đồng hồ |
+| 7.2 (v1.3) | Chỉ dùng ba phím mũi tên, in ngay trên đá | Góp ý người chơi: dùng touchpad chậm. Phím đã có từ đầu nhưng không ai biết |
+| 6.0 (v1.3) | Trang phục, thú lớn dần, thú dùng nội thất | Góp ý người chơi: phần thưởng chưa hấp dẫn vì thú không tương tác với đồ đã mua |
 | 3.3b (v1.2) | Thêm chế độ Thong Thả | Cho trẻ nhỏ hoặc trẻ dễ căng thẳng vì đồng hồ |
 | 7.1b, 8.2 (v1.2) | Biểu cảm thú, nội thất cử động, mục tiêu mỗi ngày, trang phụ huynh, song ngữ | Tăng gắn bó và giúp phụ huynh thấy tiến bộ |
 | 8.2 | `saveVersion`, chuyển đổi, xuất / nhập | Nâng cấp an toàn, tránh mất dữ liệu trên Safari |
