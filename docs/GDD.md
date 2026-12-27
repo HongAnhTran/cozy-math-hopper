@@ -1,6 +1,6 @@
 # TÀI LIỆU THIẾT KẾ & BÀN GIAO GAME (GDD)
 **Tên dự án:** Bước Nhảy Trí Tuệ (*Cozy Math Hopper*)  
-**Phiên bản tài liệu:** 1.3 (phím bấm hiện trên đá, trang phục, thú lớn dần, thú dùng nội thất; danh sách thay đổi ở Mục 10)  
+**Phiên bản tài liệu:** 1.4 (nới thời gian cho học sinh lớp 2 đến lớp 4; danh sách thay đổi ở Mục 10)  
 **Đối tượng:** Học sinh từ lớp 2 đến lớp 4  
 **Thể loại:** Giáo dục giải trí (*Edutainment*) / Luyện phản xạ tính nhẩm / Nuôi thú ảo thư giãn (*Cozy Virtual Pet*)  
 **Chế độ chơi:** Chơi đơn ngoại tuyến 100% (*Offline Single-player*)  
@@ -61,14 +61,14 @@ Người chơi chọn mức tốc độ **trước khi bắt đầu lượt**; m
 
 | Mã mức | Tên chế độ | Thời gian đá gốc ($t_{\text{base}}$) | Lá Sen Dự Phòng | Hệ số Điểm ($M_{\text{pace}}$) | Quyền lợi tài nguyên cộng thêm |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **Tier 1** | Thư Giãn | $8.0\text{s}$ | $2$ | $1.0\times$ | Mức thưởng cơ bản của Vùng đang chọn |
-| **Tier 2** | Nhịp Nhanh | $4.0\text{s}$ | $1$ | $2.0\times$ | $+1$ Quả Mọng mỗi bước; $+2$ Xu Gỗ mỗi lần nổ Combo |
-| **Tier 3** | Siêu Tốc | $2.2\text{s}$ | $0$ | $3.5\times$ | Nhân đôi Quả Mọng & Xu Gỗ; rơi $+1$ Tinh Thể Suối mỗi bội số $5$ Combo ở **mọi vùng** |
+| **Tier 1** | Thư Giãn | $12.0\text{s}$ | $2$ | $1.0\times$ | Mức thưởng cơ bản của Vùng đang chọn |
+| **Tier 2** | Nhịp Nhanh | $6.0\text{s}$ | $1$ | $2.0\times$ | $+1$ Quả Mọng mỗi bước; $+2$ Xu Gỗ mỗi lần nổ Combo |
+| **Tier 3** | Siêu Tốc | $3.0\text{s}$ | $0$ | $3.5\times$ | Nhân đôi Quả Mọng & Xu Gỗ; rơi $+1$ Tinh Thể Suối mỗi bội số $5$ Combo ở **mọi vùng** |
 **Hệ số thời gian theo Vùng ($K_{\text{zone}}$):** phép tính dài cần nhiều giờ hơn để đọc, nên thời gian đá gốc được nhân thêm:
 
 | Vùng 1 | Vùng 2 | Vùng 3 | Vùng 4 |
 | :---: | :---: | :---: | :---: |
-| $1.0$ | $1.25$ | $1.0$ | $1.6$ |
+| $1.0$ | $1.5$ | $1.0$ | $1.6$ |
 
 ### 3.3b. Chế độ Thong Thả (không tính giờ)
 * Mã mức $4$, hiển thị đầu tiên trong hàng chọn tốc độ. Lượt gồm đúng $20$ câu, không có đồng hồ, đá nứt, nước xiết, Nước Rút, thưởng Phản Xạ hay Đóng Băng.
@@ -79,7 +79,7 @@ Người chơi chọn mức tốc độ **trước khi bắt đầu lượt**; m
 Để tăng kịch tính khi người chơi giữ mạch đúng dài trong một lượt:
 * Cứ mỗi $6$ bước nhảy đúng trong lượt, cấp độ nước xiết tăng thêm $1$ bậc, tối đa $5$ bậc (tại mốc $30$ bước):
   $$L_{\text{rush}} = \min\left(5, \left\lfloor \frac{\text{steps}}{6} \right\rfloor\right)$$
-* Thời gian đá nứt giảm $6\%$ mỗi bậc, nên cả ba chế độ đều thấy nước xiết rõ như nhau (tối đa giảm $30\%$, không cần mức sàn riêng):
+* Thời gian đá nứt giảm $6\%$ mỗi bậc, áp dụng cho Nhịp Nhanh và Siêu Tốc (tối đa giảm $30\%$, không cần mức sàn riêng). **Thư Giãn không có nước xiết** ($L_{\text{rush}} = 0$), thời gian giữ nguyên cả lượt:
   $$t_{\text{max}} = t_{\text{base}} \times K_{\text{zone}} \times \left(1 - 0.06 \times L_{\text{rush}}\right)$$
 * Bù lại, người chơi được cộng thêm $+0.25\times$ hệ số Điểm cho mỗi bậc nước xiết.
 
@@ -88,7 +88,7 @@ Người chơi chọn mức tốc độ **trước khi bắt đầu lượt**; m
 ## 4. HỆ THỐNG VÙNG TOÁN HỌC & CÔNG THỨC TÍNH ĐIỂM
 
 ### 4.1. Bốn Vùng Đất Toán Học
-**Quy tắc quan trọng:** Cấp độ tiến hóa của thú dùng để **mở khóa** vùng đất mới, nhưng sau khi mở khóa, người chơi **được tự do chọn quay lại bất kỳ vùng thấp hơn nào** (ví dụ: thú Cấp 4 quay về Vùng 1 bật chế độ *Siêu Tốc* $2.2\text{s}$ để luyện phản xạ hoặc thư giãn). **Kỷ lục Điểm Trí Tuệ** và **Kỷ lục Bước nhảy** lưu riêng theo từng cặp **Vùng × Tốc độ** ($12$ ô), để người chơi Thư Giãn vẫn có kỷ lục của mình để phá.
+**Quy tắc quan trọng:** Cấp độ tiến hóa của thú dùng để **mở khóa** vùng đất mới, nhưng sau khi mở khóa, người chơi **được tự do chọn quay lại bất kỳ vùng thấp hơn nào** (ví dụ: thú Cấp 4 quay về Vùng 1 bật chế độ *Siêu Tốc* $3.0\text{s}$ để luyện phản xạ hoặc thư giãn). **Kỷ lục Điểm Trí Tuệ** và **Kỷ lục Bước nhảy** lưu riêng theo từng cặp **Vùng × Tốc độ** ($12$ ô), để người chơi Thư Giãn vẫn có kỷ lục của mình để phá.
 
 | Vùng | Tên Vùng | Yêu cầu mở | Nội dung & Thuật toán sinh phép tính | Lỗi sai thật dùng làm bẫy | Thưởng gốc của Vùng |
 | :---: | :--- | :---: | :--- | :--- | :--- |
@@ -336,6 +336,7 @@ Chuỗi ngày chỉ tính khi người chơi **kết thúc một lượt có ít
 | 5, 6 | Tăng mốc XP và giá nội thất | Người chơi thạo hoàn thành toàn bộ v1.0 sau khoảng $5$ lượt |
 | 5.1 | Thêm Bậc Thân Thiết | Quả Mọng vô dụng sau Cấp 4 |
 | 8.1 | Streak tính theo lượt chơi, có Lá Nghỉ | Giảm áp lực; xử lý chỉnh đồng hồ |
+| 3.3, 3.4 (v1.4) | Thư Giãn $8 \rightarrow 12$ giây và bỏ nước xiết; Nhịp Nhanh $4 \rightarrow 6$ giây; Siêu Tốc $2.2 \rightarrow 3$ giây; hệ số Vùng 2 $1.25 \rightarrow 1.5$ | Mô phỏng một bé làm chậm (giả định 6–12 giây/câu) ở Thư Giãn: tỷ lệ về đích tăng từ $13$–$38\%$ lên $89$–$93\%$ |
 | 7.2 (v1.3) | Chỉ dùng ba phím mũi tên, in ngay trên đá | Góp ý người chơi: dùng touchpad chậm. Phím đã có từ đầu nhưng không ai biết |
 | 6.0 (v1.3) | Trang phục, thú lớn dần, thú dùng nội thất | Góp ý người chơi: phần thưởng chưa hấp dẫn vì thú không tương tác với đồ đã mua |
 | 3.3b (v1.2) | Thêm chế độ Thong Thả | Cho trẻ nhỏ hoặc trẻ dễ căng thẳng vì đồng hồ |

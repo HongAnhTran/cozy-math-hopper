@@ -148,11 +148,11 @@ const DEBUG = new URLSearchParams(location.search).has('debug'); // thêm ?debug
 const RUN = 75, XP = [0, 60, 240, 600], BOND = 150;
 const ZONES = [
   { n: "Suối Mầm Xanh|Green Sprout Stream", d: "Cộng trừ đến 20|Add, subtract to 20", b: 1, w: 1, g: 0, k: 1 },
-  { n: "Thác Rồng Nhỏ|Little Dragon Falls", d: "Cộng trừ đến 99|Add, subtract to 99", b: 2, w: 2, g: 0, k: 1.25 },
+  { n: "Thác Rồng Nhỏ|Little Dragon Falls", d: "Cộng trừ đến 99|Add, subtract to 99", b: 2, w: 2, g: 0, k: 1.5 },
   { n: "Hồ Tinh Anh|Bright Lake", d: "Nhân chia|Multiply, divide", b: 2, w: 3, g: 1, k: 1 },
   { n: "Đỉnh Thông Thái|Wisdom Peak", d: "Hai phép tính|Two operations", b: 3, w: 4, g: 2, k: 1.6 }];
 const PACE = [
-  { n: "Thư giãn|Relaxed", t: 8, m: 1, lily: 2 }, { n: "Nhịp nhanh|Quick", t: 4, m: 2, lily: 1 }, { n: "Siêu tốc|Turbo", t: 2.2, m: 3.5, lily: 0 },
+  { n: "Thư giãn|Relaxed", t: 12, m: 1, calm: true, lily: 2 }, { n: "Nhịp nhanh|Quick", t: 6, m: 2, lily: 1 }, { n: "Siêu tốc|Turbo", t: 3, m: 3.5, lily: 0 },
   { n: 'Thong thả|Untimed', t: 1, m: .5, lily: 0, free: true }]; // không tính giờ, đủ FREE_N câu thì về đích
 const FREE_N = 20, GIFT = { b: 15, w: 20, g: 2 };
 const SKILL = { add: 'Cộng|Addition', sub: 'Trừ|Subtraction', mul: 'Nhân|Multiplication', div: 'Chia|Division', mix: 'Hai phép tính|Two operations' };
@@ -341,7 +341,7 @@ function next() {
   const q = S.reviewQueue[R.z], old = q.filter(x => !R.seen.includes(x.text));
   let p; if (old.length && Math.random() < .25) p = pick(old); else { const d = daily(), g = GOALS[d.id], aim = !d.done && g.z == R.z && Math.random() < .3; let i = 0; do p = makeProblem(R.z); while (R.seen.includes(p.text) || aim && !g.hit(p.text, d.k) && ++i < 300); }
   R.seen = [p.text, ...R.seen].slice(0, 5); R.q = p; R.opts = makeChoices(p);
-  const rush = R.free ? 0 : Math.min(5, Math.floor(R.steps / 6)); R.rush = rush; R.max = R.left = R.P.t * R.Z.k * (1 - .06 * rush); R.ice = 0; R.iced = false;
+  const rush = R.free || R.P.calm ? 0 : Math.min(5, Math.floor(R.steps / 6)); R.rush = rush; R.max = R.left = R.P.t * R.Z.k * (1 - .06 * rush); R.ice = 0; R.iced = false;
   $('q').textContent = p.text; stones.forEach((b, i) => { b.className = 'st'; b.innerHTML = stone + `<span class="num">${R.opts[i]}</span><kbd>${'←↑→'[i]}</kbd>`; b.setAttribute('aria-label', `${T('Đá|Stone')} ${i + 1}: ${R.opts[i]}`); move(b, [{ opacity: 0, transform: 'translate(-50%,-95%) scale(.8)' }, { opacity: 1, transform: 'translate(-50%,-50%)' }], 170); });
   $('msg').textContent = R.free && !R.steps ? T('Chạm vào hòn đá có đáp án đúng. Cứ thong thả nhé.|Tap the stone with the right answer. Take your time.') : R.tut && !R.steps ? T('Chạm vào hòn đá có đáp án đúng. Câu này chưa tính giờ.|Tap the stone with the right answer. This one is not timed.') : rush ? `${T('Nước xiết bậc|Rapids level')} ${rush}` : T(R.Z.n);
   if (R.goal) { $('msg').textContent = R.goal; R.goal = ''; }
