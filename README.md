@@ -1,14 +1,46 @@
 # Cozy Math Hopper · Bước Nhảy Trí Tuệ
 
-A cozy mental-math game for primary-school children. Solve a question, hop to the right stone, raise a dragon and decorate its nest. Plays in any modern browser, in Vietnamese and English.
+A cozy mental-math game for children in grades 2 to 4 (about ages 7 to 10). Solve a question, hop to the right stone, raise a dragon and decorate its nest. Plays in any modern browser, in Vietnamese and English.
 
-**[Play it now](https://honganhtran.github.io/cozy-math-hopper/)** · [Design document (Vietnamese)](docs/GDD.md)
+**[Play it now](https://honganhtran.github.io/cozy-math-hopper/)** · [Giới thiệu tiếng Việt](#dành-cho-thầy-cô-và-phụ-huynh) · [Design document (Vietnamese)](docs/GDD.md)
 
 ![The game on desktop](docs/images/desktop.png)
 
 | Hop | Nest | For parents |
 | :---: | :---: | :---: |
 | ![A run in progress](docs/images/play.png) | ![The decorated nest](docs/images/nest.png) | ![Progress report for parents](docs/images/parents.png) |
+
+## Dành cho thầy cô và phụ huynh
+
+**Bước Nhảy Trí Tuệ** là game luyện tính nhẩm miễn phí, phù hợp cho học sinh **từ lớp 2 đến lớp 4**. Các em giải phép tính để giúp thú cưng nhảy qua suối, rồi nuôi thú lớn lên, mặc trang phục cho thú và trang trí tổ ấm.
+
+**[Chơi ngay trên trình duyệt](https://honganhtran.github.io/cozy-math-hopper/)**, không cần cài đặt, không cần tài khoản, không có quảng cáo.
+
+| Vùng | Nội dung luyện | Gợi ý lớp |
+| :--- | :--- | :---: |
+| Suối Mầm Xanh | Cộng, trừ trong phạm vi 20 | Lớp 2 |
+| Thác Rồng Nhỏ | Cộng, trừ số có hai chữ số trong phạm vi 100 | Lớp 2, lớp 3 |
+| Hồ Tinh Anh | Nhân, chia trong bảng từ 2 đến 9 | Lớp 3, lớp 4 |
+| Đỉnh Thông Thái | Biểu thức có hai phép tính, có dấu ngoặc | Lớp 3, lớp 4 |
+
+Mức lớp là gợi ý để tham khảo. Mọi em đều bắt đầu từ vùng đầu tiên và mở dần các vùng sau.
+
+**Điểm phù hợp với các em**
+
+- Sai không bị phạt nặng: game cho xem đáp án đúng, câu sai sẽ quay lại để ôn.
+- Có chế độ **Thong thả** gồm 20 câu, không tính giờ, hợp với em còn chậm hoặc dễ căng thẳng.
+- Trên máy tính, các em chỉ cần ba phím mũi tên để nhảy và Enter để bắt đầu.
+- Không có bảng xếp hạng nên các em không bị so sánh với nhau.
+
+**Gợi ý dùng trên lớp hoặc ở nhà**
+
+1. Khởi động đầu giờ: chơi một lượt 75 giây.
+2. Luyện riêng: chọn vùng đúng với bài đang học, dùng chế độ Thong thả.
+3. Theo dõi: vào **Cài đặt**, chọn **Dành cho phụ huynh** để xem tỷ lệ đúng theo từng phép tính và từng bảng nhân.
+
+**Cần biết trước:** tiến trình chỉ lưu trong trình duyệt của máy đang chơi. Nhiều em dùng chung một máy sẽ chung một thú cưng và chung số liệu. Game không hỏi tên hay thông tin cá nhân của các em.
+
+Thầy cô có góp ý, xin gửi tại [mục Issues](https://github.com/HongAnhTran/cozy-math-hopper/issues).
 
 ## What is in the game
 

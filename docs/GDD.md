@@ -1,6 +1,7 @@
 # TÀI LIỆU THIẾT KẾ & BÀN GIAO GAME (GDD)
 **Tên dự án:** Bước Nhảy Trí Tuệ (*Cozy Math Hopper*)  
 **Phiên bản tài liệu:** 1.3 (phím bấm hiện trên đá, trang phục, thú lớn dần, thú dùng nội thất; danh sách thay đổi ở Mục 10)  
+**Đối tượng:** Học sinh từ lớp 2 đến lớp 4  
 **Thể loại:** Giáo dục giải trí (*Edutainment*) / Luyện phản xạ tính nhẩm / Nuôi thú ảo thư giãn (*Cozy Virtual Pet*)  
 **Chế độ chơi:** Chơi đơn ngoại tuyến 100% (*Offline Single-player*)  
 **Nền tảng mục tiêu:** Web Browser (PC & Mobile), dễ dàng đóng gói lên Android / iOS (WebView, Unity hoặc Godot)
