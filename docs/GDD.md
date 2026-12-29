@@ -192,6 +192,15 @@ Thú đạt Cấp 4 vẫn ăn được: mỗi $150$ Quả Mọng tăng $1$ **B�
 * **Dùng nội thất:** chạm vào một món (hoặc để thú tự đi dạo), thú sẽ tới ngủ, ngắm hoa, tắm hoặc học. Mỗi bậc nội thất có câu nói riêng.
 * **Bảng tổng kết lượt** giới thiệu món trang phục rẻ nhất chưa có và số Gỗ còn thiếu.
 
+### 6.0b. Cơ sở cân bằng hiện tại (v1.6, mô phỏng)
+Số lượt (trung vị), luôn chơi Thư Giãn ở vùng cao nhất đã mở. Tốc độ và độ chính xác của người chơi là **giả định**. Chạy lại bằng `python3 tools/balance_sim.py`.
+
+| Người chơi giả định | Món đầu tiên | Thú Cấp 4 | Đủ nội thất và trang phục |
+| :--- | :---: | :---: | :---: |
+| Bé làm chậm | $2$ | $34$ | $181$ |
+| Bé quen tính | $1$ | $19$ | $96$ |
+| Người tính thạo | $1$ | $8$ | $40$ |
+
 ### 6.1. Cơ sở cân bằng của v1.1 (mô phỏng cũ, chỉ để tham khảo)
 Số lượt chơi (trung vị) để hoàn thành, mô phỏng $300$ hành trình mỗi nhóm, luôn chơi Thư Giãn ở vùng cao nhất đã mở:
 

@@ -30,6 +30,8 @@ Mức lớp là gợi ý để tham khảo. Mọi em đều bắt đầu từ v�
 - Sai không bị phạt nặng: game cho xem đáp án đúng, câu sai sẽ quay lại để ôn.
 - Có chế độ **Thong thả** gồm 20 câu, không tính giờ, hợp với em còn chậm hoặc dễ căng thẳng.
 - Trên máy tính, các em chỉ cần ba phím mũi tên để nhảy và Enter để bắt đầu.
+- Phần thưởng khuyến khích các em quay lại: 33 món trang phục, 6 bộ hóa trang như cướp biển, phi hành gia, và tổ ấm lớn dần theo từng lần nâng cấp.
+- Chế độ Thư giãn cho 12 đến 19 giây mỗi câu tùy vùng.
 - Không có bảng xếp hạng nên các em không bị so sánh với nhau.
 
 **Gợi ý dùng trên lớp hoặc ở nhà**
@@ -58,7 +60,7 @@ Thầy cô có góp ý, xin gửi tại [mục Issues](https://github.com/HongAn
 - **One HTML file, no framework, no build step.** Plain JavaScript, CSS and inline SVG. The only outside request is the Lexend web font.
 - **All art is code.** The four pet forms share one body and add parts per level. Sound effects are synthesized with the Web Audio API.
 - **Answer choices that resist guessing.** In the first design, the middle number was right about 56% of the time. The generator now picks the rank of the right answer evenly and builds wrong choices from real mistakes, such as a forgotten carry or the wrong order of operations.
-- **Economy balanced by simulation.** [`tools/balance_sim.py`](tools/balance_sim.py) showed that a fluent player could finish all content in about 5 runs. After rebalancing it takes about 17. Player speed and accuracy in the simulation are assumptions, not measured data.
+- **Economy balanced by simulation.** [`tools/balance_sim.py`](tools/balance_sim.py) reads the current prices from the game and plays hundreds of careers. In the first design a fluent player finished everything in about 5 runs; now it takes about 40, and about 95 for an average child, while the first reward still comes after one or two runs. Player speed and accuracy in the simulation are assumptions, not measured data.
 - **Saves are versioned and validated**, with import and export by code. Nothing leaves the device.
 
 ## Changed after player feedback
@@ -66,6 +68,8 @@ Thầy cô có góp ý, xin gửi tại [mục Issues](https://github.com/HongAn
 - **"Using the touchpad on a laptop is slow."** Keys already worked, but nothing on screen said so. The controls are now three arrow keys, printed on the stones, and Enter to start, so children have little to remember.
 - **"Rewards are not exciting, the character does not interact with them."** The pet now grows, wears outfits during runs, and walks over to sleep, swim or read with the furniture.
 - **"Swapping one piece of furniture for another feels bland."** Each piece now grows through five levels, keeps what it had and gains new details.
+- **"There are few outfits and they are mostly hats."** Twelve pieces became thirty-three across seven slots, grouped into six costumes with their own hop effects.
+- **"The timer is a little fast for grades 2 to 4."** Relaxed now gives 12 to 19 seconds a question and no longer speeds up during a run.
 
 ## Run it
 

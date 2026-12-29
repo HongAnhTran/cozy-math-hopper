@@ -1,70 +1,102 @@
-"""Monte Carlo simulation used to balance the game economy.
+"""Monte Carlo simulation of the game economy.
 
-Compares the original rules (OLD) with the rebalanced ones (NEW) for two assumed
-player profiles: "tre" (a child still learning) and "thao" (a fluent player).
-Answer times and accuracy are assumptions, not measured player data.
+Reads the current prices and timers from index.html, then plays many careers in the
+Relaxed speed, always in the highest unlocked area, buying the cheapest thing first.
+Answer times and accuracy below are assumptions, not measured player data.
 
 Run: python3 tools/balance_sim.py
 """
-import random,math,statistics as S,itertools
-random.seed(7)
-P={'tre':dict(t=[3.0,4.8,3.6,6.0],a=[.93,.88,.90,.85]),'thao':dict(t=[1.3,2.3,1.6,3.2],a=[.98,.95,.96,.94])}
-OLD=dict(xp=[0,10,35,80],lily=[0,0,0],zt=[1,1,1,1],floor=[5,2.6,1.5],rush=.25,
- cost=[[8,22,48],[10,25,55],[12,28,60],[14,32,68]],cr=[3,4,4,5],prop=False)
-NEW=dict(xp=[0,60,240,600],lily=[2,1,0],zt=[1,1.25,1,1.6],floor=[5,2.6,1.5],rush=.06,
- cost=[[30,110,280],[40,130,320],[50,150,360],[60,180,420]],cr=[12,16,16,20],prop=True)
-B=[1,2,2,3];W=[1,2,3,4];base=[8,4,2.2];MP=[1,2,3.5]
-def run(c,p,z,tier,lvl):
-  clock=75;steps=combo=0;sh=False;sc=0;ch=0;fz=False;ber=wood=cry=score=0;lily=c['lily'][tier]
-  while True:
-    L=min(5,steps//6)
-    if c['prop']: tm=base[tier]*c['zt'][z]*(1-c['rush']*L)
-    else: tm=max(c['floor'][tier],base[tier]-c['rush']*L)
-    t=p['t'][z]*random.lognormvariate(-.06,.35)
-    if tier: t=min(t, max(t*.75,.7))
-    eff=tm+(5 if lvl>=3 and ch>=6 and t>tm else 0)
-    if eff>tm: ch=0
-    used=min(t,eff)
-    if clock-used<=0:
-      win=True;break
-    clock-=used
-    if t<=eff and random.random()<p['a'][z]:
-      r=max(0,1-t/tm);pb=100*(z+1);rf=round(pb*.6*r) if r>=.6 else 0
-      score+=round((pb+rf)*(MP[tier]+.25*L+(.5 if clock<=15 else 0))*(1+.05*min(combo,20)))
-      steps+=1;combo+=1;ch+=1
-      if lvl>=2 and not sh:
-        sc+=1
-        if sc==5: sh=True;sc=0
-      ber+=[B[z],B[z]+1,max(B[z]+2,2*B[z])][tier]
-      if combo>=3:
-        w=[W[z],W[z]+2,2*W[z]+2][tier];wood+=w*(2 if lvl==4 else 1)
-        if combo%3==0: cry+=[0,0,1,2][z]
-      if tier==2 and combo%5==0: cry+=1
-    elif sh: sh=False
-    elif lily: lily-=1;combo=0;sc=0
-    else: win=False;break
-  if win and steps:
-    ber+=2+B[z];wood+=(3+2*W[z])*(2 if lvl==4 else 1);cry+=1 if z>=2 or tier==2 else 0
-  return dict(steps=steps,win=win,ber=ber,wood=wood,cry=cry,score=score)
-def camp(c,p,tier=0):
-  xp=wood=cry=0;items=sorted((c['cost'][i][j],c['cr'][i] if j==2 else 0,j) for i in range(4) for j in range(3))
-  l4=None
-  for n in range(1,2000):
-    lvl=sum(xp>=x for x in c['xp']);r=run(c,p,lvl-1,tier,lvl)
-    xp+=r['ber'];wood+=r['wood'];cry+=r['cry']
-    if l4 is None and xp>=c['xp'][3]: l4=n
-    while items and wood>=items[0][0] and cry>=items[0][1]: wood-=items[0][0];cry-=items[0][1];items.pop(0)
-    if l4 and not items: return l4,n
-for nm,c in(('OLD',OLD),('NEW',NEW)):
-  print(nm,'wood',sum(map(sum,c['cost'])),'cry',sum(c['cr']))
-  for pn,p in P.items():
-    for tier in(0,1):
-      x=[camp(c,p,tier) for _ in range(300)] if not(pn=='tre' and tier) else None
-      if x: print(' camp',pn,'tier',tier+1,'L4 run',S.median(a for a,_ in x),'home',S.median(b for _,b in x))
-    for z in range(4):
-     for tier in range(3):
-      R=[run(c,p,z,tier,z+1) for _ in range(3000)]
-      print('  ',pn,'Z',z+1,'T',tier+1,'win%.2f'%S.mean(r['win'] for r in R),*(f"{k} {S.mean(r[k] for r in R):.1f}" for k in('steps','ber','wood','cry','score')))
-for o in([-3,-2,-1,1,2,3,4],[-1,-2,-3,-4,-10,1,2,3,4,10]):
-  q=list(itertools.combinations(o,2));print('middle',sum(a*b<0 for a,b in q)/len(q))
-print('tmax L0..5',[[max(OLD['floor'][i],base[i]-.25*L) for L in range(6)] for i in range(3)])
+import random
+import re
+import statistics
+from pathlib import Path
+
+random.seed(5)
+SRC = (Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
+
+
+def block(start, end):
+    i = SRC.index(start)
+    return SRC[i:SRC.index(end, i)]
+
+
+def numbers(text):
+    return [float(x) for x in text.split(",")]
+
+
+HOME = [list(zip(numbers(w), numbers(g))) for w, g in re.findall(r"w: \[([\d, ]+)\], g: \[([\d, ]+)\]", block("const HOME = {", "const foot"))]
+GEAR = sorted((int(w), int(g or 0)) for w, g in re.findall(r"s: '\w+',.*?w: (\d+),(?: g: (\d+),)?", block("const GEAR = {", "const SETS")))
+XP = numbers(re.search(r"XP = \[([\d, ]+)\]", SRC)[1])
+RUN = float(re.search(r"const RUN = (\d+)", SRC)[1])
+ZONES = [tuple(map(float, z)) for z in re.findall(r"b: (\d), w: (\d), g: (\d), k: ([\d.]+)", SRC)]
+STONE = float(re.search(r"t: (\d+), m: 1,", SRC)[1])
+assert len(HOME) == 4 and len(ZONES) == 4 and GEAR
+
+PLAYERS = {  # seconds per question and accuracy, per area
+    "slow child": ([6, 10, 7, 12], [.93, .88, .90, .85]),
+    "average child": ([3, 4.8, 3.6, 6], [.93, .88, .90, .85]),
+    "fluent player": ([1.3, 2.3, 1.6, 3.2], [.98, .95, .96, .94]),
+}
+
+
+def play(times, acc, z, level):
+    """One 75-second run. Returns finished, berries, wood, crystals."""
+    berry, wood, gem, k = ZONES[z]
+    clock, combo, charge, shield, lily = RUN, 0, 0, False, 2
+    b = w = g = 0
+    double = 2 if level == 4 else 1
+    while True:
+        t, limit = times[z] * random.lognormvariate(-.06, .35), STONE * k
+        if min(t, limit) >= clock:
+            return True, b + 2 + berry, w + (3 + 2 * wood) * double, g + (z > 1)
+        clock -= min(t, limit)
+        if t <= limit and random.random() < acc[z]:
+            combo += 1
+            b += berry
+            if combo >= 3:
+                w += wood * double
+                g += gem if combo % 3 == 0 else 0
+            if level > 1 and not shield:
+                charge += 1
+                if charge == 5:
+                    shield, charge = True, 0
+        elif shield:
+            shield = False
+        elif lily:
+            lily -= 1
+            combo = charge = 0
+        else:
+            return False, b, w, g
+
+
+def career(times, acc):
+    xp = wood = gems = runs = 0
+    home, gear, first, dragon = [0] * 4, list(GEAR), None, None
+    while min(home) < 5 or gear:
+        runs += 1
+        level = sum(xp >= x for x in XP)
+        _, b, w, g = play(times, acc, level - 1, level)
+        xp, wood, gems = xp + b, wood + w, gems + g
+        if dragon is None and xp >= XP[3]:
+            dragon = runs
+        while True:
+            shop = [(*HOME[i][home[i]], i) for i in range(4) if home[i] < 5] + [(*x, -1) for x in gear[:1]]
+            shop = sorted(x for x in shop if x[0] <= wood and x[1] <= gems)
+            if not shop:
+                break
+            price, cost, i = shop[0]
+            wood, gems, first = wood - price, gems - cost, first or runs
+            if i < 0:
+                gear.pop(0)
+            else:
+                home[i] += 1
+    return first, dragon, runs
+
+
+if __name__ == "__main__":
+    print(f"furniture {sum(p for h in HOME for p, _ in h):.0f} wood, outfits {sum(p for p, _ in GEAR)} wood ({len(GEAR)} pieces)")
+    for name, (times, acc) in PLAYERS.items():
+        finish = [statistics.mean(play(times, acc, z, z + 1)[0] for _ in range(4000)) for z in range(4)]
+        first, dragon, everything = (statistics.median(x) for x in zip(*(career(times, acc) for _ in range(200))))
+        print(f"{name}: reaches the shore {', '.join(f'{x:.0%}' for x in finish)} (areas 1-4); "
+              f"first purchase after {first:.0f} runs, final dragon {dragon:.0f}, everything {everything:.0f}")

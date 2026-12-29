@@ -15,7 +15,7 @@ Tài liệu cho AI hoặc lập trình viên tiếp nhận. Đọc file này tr�
 | `index.html` | Toàn bộ game: HTML, CSS, JavaScript, hình SVG, âm thanh. Không có bước build |
 | `docs/GDD.md` | Tài liệu thiết kế, công thức, bảng giá, nhật ký thay đổi (Mục 10) |
 | `tests/math.test.js` | Kiểm tra bộ sinh phép tính lấy trực tiếp từ `index.html` |
-| `tools/balance_sim.py` | Mô phỏng kinh tế lúc làm bản 1.1; chưa cập nhật theo thời gian mới và trang phục |
+| `tools/balance_sim.py` | Mô phỏng kinh tế, tự đọc giá và thời gian hiện tại từ `index.html`. Chạy lại mỗi khi đổi giá |
 | `icon-180.png`, `share.png` | Icon cho iPhone và ảnh xem trước khi gửi link |
 
 Phần script trong `index.html` chia 8 mục có đánh số: 1 cân bằng, 2 lưu trữ, 3 âm thanh, 4 hình vẽ, 5 sinh phép tính, 6 lượt chơi, 7 Tổ Ấm, 8 điều khiển.
@@ -35,7 +35,7 @@ Phần script trong `index.html` chia 8 mục có đánh số: 1 cân bằng, 2 
 1. Phím tắt chỉ gồm `←` `↑` `→` để nhảy và `Enter` để bắt đầu. Không thêm phím khác, vì trẻ em cần ít thứ phải nhớ.
 2. Font chữ Lexend, giao diện hiện đại, thân thiện.
 3. Game miễn phí.
-4. Tên tác giả ghi là Hong Anh Tran.
+4. Tên tác giả ghi là Hong Anh Tran. Commit đứng tên và email GitHub của chủ dự án; không thêm dòng `Co-Authored-By` cho AI.
 5. Phần thưởng phải tương tác với nhân vật: mặc được, lớn lên được, dùng được.
 6. Nâng cấp nội thất là làm chính món đó to hơn, hiện đại hơn, nhiều trang trí hơn. Không thay bằng món khác.
 
