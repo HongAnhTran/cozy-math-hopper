@@ -47,7 +47,8 @@ Thầy cô có góp ý, xin gửi tại [mục Issues](https://github.com/HongAn
 - Four areas, from addition up to 20 to two-step expressions, and three speeds plus an untimed mode
 - Mistakes are safe: the game shows the right answer, and the question comes back later for review
 - A pet that grows with every berry, evolves through four forms and reacts to how you play
-- Twelve outfits to earn and wear, and a nest where the pet uses the furniture you buy
+- Twelve outfits to earn and wear, and a nest where the pet uses the furniture
+- Furniture that grows instead of being replaced: a small shelf becomes a domed library over five levels, and the whole yard improves with it
 - A daily goal and a day streak with rest days
 - A report for parents: accuracy by operation and by times table
 - Touch, mouse, or three arrow keys printed on the stones plus Enter to start, night colors, reduced-motion support
@@ -64,6 +65,7 @@ Thầy cô có góp ý, xin gửi tại [mục Issues](https://github.com/HongAn
 
 - **"Using the touchpad on a laptop is slow."** Keys already worked, but nothing on screen said so. The controls are now three arrow keys, printed on the stones, and Enter to start, so children have little to remember.
 - **"Rewards are not exciting, the character does not interact with them."** The pet now grows, wears outfits during runs, and walks over to sleep, swim or read with the furniture.
+- **"Swapping one piece of furniture for another feels bland."** Each piece now grows through five levels, keeps what it had and gains new details.
 
 ## Run it
 
