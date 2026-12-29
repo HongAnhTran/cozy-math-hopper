@@ -47,7 +47,7 @@ Thầy cô có góp ý, xin gửi tại [mục Issues](https://github.com/HongAn
 - Four areas, from addition up to 20 to two-step expressions, and three speeds plus an untimed mode
 - Mistakes are safe: the game shows the right answer, and the question comes back later for review
 - A pet that grows with every berry, evolves through four forms and reacts to how you play
-- Twelve outfits to earn and wear, and a nest where the pet uses the furniture
+- Thirty-three outfit pieces for seven slots, with six full costumes such as pirate and astronaut, and a nest where the pet uses the furniture
 - Furniture that grows instead of being replaced: a small shelf becomes a domed library over five levels, and the whole yard improves with it
 - A daily goal and a day streak with rest days
 - A report for parents: accuracy by operation and by times table

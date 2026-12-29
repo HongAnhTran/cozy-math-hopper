@@ -1,6 +1,6 @@
 # TÀI LIỆU THIẾT KẾ & BÀN GIAO GAME (GDD)
 **Tên dự án:** Bước Nhảy Trí Tuệ (*Cozy Math Hopper*)  
-**Phiên bản tài liệu:** 1.5 (nội thất lớn dần qua 5 cấp, sân đẹp dần theo số sao; danh sách thay đổi ở Mục 10)  
+**Phiên bản tài liệu:** 1.6 (33 món trang phục cho 7 chỗ mặc, 6 bộ hóa trang; danh sách thay đổi ở Mục 10)  
 **Đối tượng:** Học sinh từ lớp 2 đến lớp 4  
 **Thể loại:** Giáo dục giải trí (*Edutainment*) / Luyện phản xạ tính nhẩm / Nuôi thú ảo thư giãn (*Cozy Virtual Pet*)  
 **Chế độ chơi:** Chơi đơn ngoại tuyến 100% (*Offline Single-player*)  
@@ -176,15 +176,19 @@ Thú đạt Cấp 4 vẫn ăn được: mỗi $150$ Quả Mọng tăng $1$ **B�
 
 ### 6.0. Thú lớn dần, trang phục và dùng nội thất (v1.3)
 * **Lớn dần:** chiều cao tăng theo từng Quả Mọng: $20$ cm khi mới có trứng, thêm $25$ cm mỗi cấp, tới $95$ cm ở Cấp 4, rồi thêm $5$ cm mỗi Bậc Thân Thiết (tối đa $145$ cm). Hình thú to dần theo chiều cao ở mọi màn hình.
-* **Trang phục:** $12$ món cho $3$ chỗ đeo (mũ, cổ, lưng), mỗi chỗ mặc $1$ món. Mua xong mặc ngay; thú mặc cả khi nhảy suối và ở bảng tổng kết. Chỉ để ngắm, không tăng sức mạnh.
+* **Trang phục (v1.6):** $33$ món cho $7$ chỗ mặc (đầu, mắt, cổ, áo, lưng, tay cầm, giày), mỗi chỗ mặc $1$ món. Mua xong mặc ngay; thú mặc cả khi nhảy suối và ở bảng tổng kết. Chỉ để ngắm, không tăng sức mạnh. Giá từng món nằm trong `GEAR` ở `index.html`, từ $15$ đến $200$ Xu Gỗ.
+* **Bộ hóa trang:** cửa hàng mở ra ở mục "Trọn bộ", cho xem trước thú khi mặc đủ. Mặc đủ bộ thì thú có câu nói riêng và mỗi cú nhảy có hiệu ứng riêng.
 
-| Mũ | Cổ | Lưng |
+| Bộ | Các món | Hiệu ứng khi nhảy |
 | :--- | :--- | :--- |
-| Mũ Rơm: $15$ Gỗ | Khăn Len: $20$ Gỗ | Ba Lô: $35$ Gỗ |
-| Mũ Lưỡi Trai: $45$ Gỗ | Nơ Bướm: $50$ Gỗ | Áo Choàng: $80$ Gỗ |
-| Mũ Phù Thủy: $120$ Gỗ | Vòng Chuông: $90$ Gỗ | Chùm Bóng Bay: $100$ Gỗ |
-| Vương Miện: $200$ Gỗ + $8$ Tinh Thể | Huy Chương: $150$ Gỗ + $5$ Tinh Thể | Cánh Bướm: $160$ Gỗ + $4$ Tinh Thể |
+| Cướp Biển | Mũ cướp biển, bịt mắt, áo kẻ sọc, ống nhòm | Đồng vàng |
+| Ca Sĩ | Tai nghe, kính râm, đàn ghi ta, giày trượt | Nốt nhạc |
+| Phù Thủy | Mũ phù thủy, kính ngôi sao, nơ bướm, đũa thần | Ngôi sao |
+| Siêu Nhân | Mặt nạ, đồ siêu nhân, áo choàng, giày thể thao | Tia chớp |
+| Phi Hành Gia | Mũ và đồ phi hành gia, ba lô phản lực, giày tên lửa | Ngôi sao |
+| Hoàng Gia | Vương miện, huy chương, váy xòe, cánh bướm | Trái tim |
 
+* **Món lẻ:** mũ rơm, mũ lưỡi trai, khăn len, vòng chuông, quần yếm, ba lô, bóng bay, kẹo mút, ủng đi mưa.
 * **Dùng nội thất:** chạm vào một món (hoặc để thú tự đi dạo), thú sẽ tới ngủ, ngắm hoa, tắm hoặc học. Mỗi bậc nội thất có câu nói riêng.
 * **Bảng tổng kết lượt** giới thiệu món trang phục rẻ nhất chưa có và số Gỗ còn thiếu.
 
@@ -339,6 +343,7 @@ Chuỗi ngày chỉ tính khi người chơi **kết thúc một lượt có ít
 | 5, 6 | Tăng mốc XP và giá nội thất | Người chơi thạo hoàn thành toàn bộ v1.0 sau khoảng $5$ lượt |
 | 5.1 | Thêm Bậc Thân Thiết | Quả Mọng vô dụng sau Cấp 4 |
 | 8.1 | Streak tính theo lượt chơi, có Lá Nghỉ | Giảm áp lực; xử lý chỉnh đồng hồ |
+| 6.0 (v1.6) | $33$ món cho $7$ chỗ mặc, $6$ bộ hóa trang | Góp ý: trang phục ít và trùng loại, toàn là mũ |
 | 6 (v1.5) | Nội thất là một món lớn dần qua $5$ cấp thay vì $3$ món khác nhau; sân đẹp dần theo số sao | Góp ý: thay món mới cho món cũ làm phần thưởng nhạt |
 | 3.3, 3.4 (v1.4) | Thư Giãn $8 \rightarrow 12$ giây và bỏ nước xiết; Nhịp Nhanh $4 \rightarrow 6$ giây; Siêu Tốc $2.2 \rightarrow 3$ giây; hệ số Vùng 2 $1.25 \rightarrow 1.5$ | Mô phỏng một bé làm chậm (giả định 6–12 giây/câu) ở Thư Giãn: tỷ lệ về đích tăng từ $13$–$38\%$ lên $89$–$93\%$ |
 | 7.2 (v1.3) | Chỉ dùng ba phím mũi tên, in ngay trên đá | Góp ý người chơi: dùng touchpad chậm. Phím đã có từ đầu nhưng không ai biết |

@@ -25,7 +25,7 @@ Phần script trong `index.html` chia 8 mục có đánh số: 1 cân bằng, 2 
 - Chữ hiển thị viết dạng `T('tiếng Việt|English')`. Thêm chữ mới phải có đủ hai ngôn ngữ.
 - Mọi con số cân bằng nằm ở mục 1 (`ZONES`, `PACE`, `PETS`, `HOME`, `GEAR`, `GOALS`).
 - Nội thất vẽ bằng hàm `G.<góc>(cấp)` trong khung 180 × 160, mặt đất ở y = 150; `add(L, n, ...)` là phần chỉ có từ cấp n trở lên.
-- Thêm trang phục: thêm một dòng vào `GEAR`, vẽ trong khung `0 0 140 140`, rồi xem trên cả 4 dạng thú (trứng có dáng khác).
+- Thêm trang phục: thêm một dòng vào `GEAR`, vẽ trong khung `0 0 140 140`, rồi xem trên cả 4 dạng thú (trứng có dáng khác). Giữ các chỗ mặc cân bằng, đừng thêm toàn mũ; ưu tiên gom món mới thành bộ trong `SETS`. Không đổi mã món (khóa của `GEAR`), vì tệp lưu dùng nó.
 - Dữ liệu lưu ở `localStorage`, khóa `buoc-nhay-tri-tue`. **Không đổi khóa này.** Thêm trường mới thì thêm vào cả `fresh()` và `clean()` để người chơi cũ không mất tiến trình.
 - Thêm `?debug` vào cuối địa chỉ để hiện nút tặng tài nguyên trong Cài đặt.
 - `tests/math.test.js` tìm đoạn từ `const rnd = (lo, hi)` đến `/* ===== 6.`; đừng đổi hai mốc này nếu không sửa test.
