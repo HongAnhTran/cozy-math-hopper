@@ -30,7 +30,7 @@ XP = numbers(re.search(r"XP = \[([\d, ]+)\]", SRC)[1])
 RUN = float(re.search(r"const RUN = (\d+)", SRC)[1])
 ZONES = [tuple(map(float, z)) for z in re.findall(r"b: (\d), w: (\d), g: (\d), k: ([\d.]+)", SRC)]
 STONE = float(re.search(r"t: (\d+), m: 1,", SRC)[1])
-assert len(HOME) == 4 and len(ZONES) == 4 and GEAR
+assert len(HOME) > 4 and len(ZONES) == 4 and GEAR
 
 PLAYERS = {  # seconds per question and accuracy, per area
     "slow child": ([6, 10, 7, 12], [.93, .88, .90, .85]),
@@ -48,7 +48,7 @@ def play(times, acc, z, level):
     while True:
         t, limit = times[z] * random.lognormvariate(-.06, .35), STONE * k
         if min(t, limit) >= clock:
-            return True, b + 2 + berry, w + (3 + 2 * wood) * double, g + (z > 1)
+            return True, b + 2 + berry, w + (8 + 4 * wood) * double, g + (z > 1)
         clock -= min(t, limit)
         if t <= limit and random.random() < acc[z]:
             combo += 1
@@ -71,8 +71,8 @@ def play(times, acc, z, level):
 
 def career(times, acc):
     xp = wood = gems = runs = 0
-    home, gear, first, dragon = [0] * 4, list(GEAR), None, None
-    while min(home) < 5 or gear:
+    home, gear, first, dragon = [0] * len(HOME), list(GEAR), None, None
+    while any(n < len(p) for n, p in zip(home, HOME)) or gear:
         runs += 1
         level = sum(xp >= x for x in XP)
         _, b, w, g = play(times, acc, level - 1, level)
@@ -80,12 +80,12 @@ def career(times, acc):
         if dragon is None and xp >= XP[3]:
             dragon = runs
         while True:
-            shop = [(*HOME[i][home[i]], i) for i in range(4) if home[i] < 5] + [(*x, -1) for x in gear[:1]]
+            shop = [(*HOME[i][home[i]], i) for i in range(len(HOME)) if home[i] < len(HOME[i])] + [(*x, -1) for x in gear[:1]]
             shop = sorted(x for x in shop if x[0] <= wood and x[1] <= gems)
             if not shop:
                 break
             price, cost, i = shop[0]
-            wood, gems, first = wood - price, gems - cost, first or runs
+            wood, gems, first = wood - price, gems - cost, first or (runs if price else None)
             if i < 0:
                 gear.pop(0)
             else:

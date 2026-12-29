@@ -1,6 +1,6 @@
 # TÀI LIỆU THIẾT KẾ & BÀN GIAO GAME (GDD)
 **Tên dự án:** Bước Nhảy Trí Tuệ (*Cozy Math Hopper*)  
-**Phiên bản tài liệu:** 1.6 (33 món trang phục cho 7 chỗ mặc, 6 bộ hóa trang; danh sách thay đổi ở Mục 10)  
+**Phiên bản tài liệu:** 1.7 (ngôi nhà với 4 nơi và 17 món nội thất; danh sách thay đổi ở Mục 10)  
 **Đối tượng:** Học sinh từ lớp 2 đến lớp 4  
 **Thể loại:** Giáo dục giải trí (*Edutainment*) / Luyện phản xạ tính nhẩm / Nuôi thú ảo thư giãn (*Cozy Virtual Pet*)  
 **Chế độ chơi:** Chơi đơn ngoại tuyến 100% (*Offline Single-player*)  
@@ -27,7 +27,7 @@ Trò chơi vận hành xoay quanh 3 trụ cột tự nuôi sống lẫn nhau:
 
 1. **Hành động (Suối Toán Học):** Người chơi tham gia lượt nhảy có đồng hồ $75\text{ giây}$, giải phép tính nhẩm để nhảy lên hòn đá mang đáp án đúng $\rightarrow$ Thu thập **Điểm Trí Tuệ**, **Quả Mọng**, **Xu Gỗ** và **Tinh Thể Suối**.
 2. **Phát triển trung hạn (Nuôi Thú Tiến Hóa):** Dùng **Quả Mọng** cho thú ăn để tiến hóa qua $4$ cấp độ $\rightarrow$ Mở khóa ngoại hình mới, Vùng toán học mới và Kỹ năng sinh tồn.
-3. **Gắn kết dài hạn (Xây Dựng Tổ Ấm):** Dùng **Xu Gỗ** và **Tinh Thể Suối** nâng cấp $4$ góc nội thất cố định trong sân vườn (mỗi góc $5$ cấp) $\rightarrow$ Hoàn thiện tổ ấm đạt tối đa $20$ sao ấm cúng.
+3. **Gắn kết dài hạn (Xây Dựng Tổ Ấm):** Dùng **Xu Gỗ** và **Tinh Thể Suối** nâng cấp ngôi nhà và nội thất ở $4$ nơi ($17$ món) $\rightarrow$ Hoàn thiện tổ ấm đạt tối đa $65$ sao ấm cúng.
 
 ---
 
@@ -137,7 +137,7 @@ Gọi $Z \in \{1, 2, 3, 4\}$ là số thứ tự Vùng đang chơi và $r = \fra
 * **Rương Về Đích (khi hoàn thành đủ $75\text{s}$ và $\text{steps} > 0$):**
   * Điểm thưởng đích: $+15\%$ tổng điểm tích lũy trong lượt ($\text{round}(0.15 \times P_{\text{run}})$).
   * Quả Mọng thưởng: $+(2 + B_{\text{zone}})$.
-  * Xu Gỗ thưởng: $+(3 + 2 \times W_{\text{zone}})$ (nhân đôi nếu thú ở Cấp 4).
+  * Xu Gỗ thưởng: $+(8 + 4 \times W_{\text{zone}})$ (nhân đôi nếu thú ở Cấp 4).
   * Tinh Thể thưởng: $+1$ (nếu chơi ở Vùng 3, Vùng 4 hoặc bật chế độ Siêu Tốc Tier 3).
 
 ---
@@ -159,20 +159,34 @@ Thú đạt Cấp 4 vẫn ăn được: mỗi $150$ Quả Mọng tăng $1$ **B�
 
 ## 6. HỆ THỐNG XÂY DỰNG TỔ ẤM (4 GÓC CỐ ĐỊNH)
 
-* Màn hình Tổ Ấm sử dụng cơ chế **vị trí cố định** gồm $4$ góc quanh sân vườn thay vì kéo-thả tự do nhằm tối ưu trải nghiệm trên màn hình nhỏ và tiết kiệm khối lượng sản xuất đồ họa.
-* **Nguyên tắc (v1.5):** mỗi góc là **một món duy nhất lớn dần qua $5$ cấp**, không thay bằng món khác. Cấp sau giữ lại đồ của cấp trước, to hơn, hiện đại hơn và thêm trang trí. Tổng điểm **Độ Ấm Cúng** tối đa $20$ sao.
-* Cấp 1 và 2 chỉ cần **Xu Gỗ**; từ Cấp 3 cần thêm **Tinh Thể Suối**. Màn hình mua hiện sẵn hình của cấp kế tiếp và thứ sẽ được thêm.
+* Màn hình Tổ Ấm sử dụng cơ chế **vị trí cố định** ($4$ góc mỗi nơi, thêm ngôi nhà ở giữa sân) thay vì kéo-thả tự do nhằm tối ưu trải nghiệm trên màn hình nhỏ và tiết kiệm khối lượng sản xuất đồ họa.
+* **Bố cục (v1.7):** Tổ Ấm có $4$ nơi: **Sân vườn, Phòng khách, Phòng ngủ, Nhà bếp**. Đổi nơi bằng hàng nút trong bảng, hoặc chạm vào ngôi nhà ngoài sân để vào Phòng khách. Tường, sàn, rèm và thảm đẹp dần theo cấp của **Ngôi nhà**.
+* **Nguyên tắc:** mỗi món lớn dần, không thay bằng món khác. $7$ món chính có $5$ cấp, $10$ món phụ có $3$ cấp, tổng cộng $65$ sao. Ngôi nhà có sẵn ở Cấp 1. Màn hình mua hiện sẵn hình của cấp kế tiếp.
+* Hai cấp đầu chỉ cần **Xu Gỗ**; từ Cấp 3 cần thêm **Tinh Thể Suối** (TT).
 
-| Góc | Cấp 1 | Cấp 2 | Cấp 3 | Cấp 4 | Cấp 5 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Cây trong vườn** (`garden`) | Cây non<br>$25$ Gỗ | Cây lớn hơn, hoa<br>$70$ Gỗ | Ra quả, xích đu<br>$140$ Gỗ + $3$ TT | Dây đèn, ghế, hàng rào<br>$220$ Gỗ + $6$ TT | Nhà trên cây, đèn lồng<br>$300$ Gỗ + $9$ TT |
-| **Kệ sách** (`study`) | Kệ nhỏ, vài cuốn<br>$35$ Gỗ | Hai tầng<br>$85$ Gỗ | Ba tầng, quả địa cầu, đèn<br>$170$ Gỗ + $3$ TT | Kệ trắng có đèn, thang, ghế<br>$250$ Gỗ + $6$ TT | Thư viện vòm, kính thiên văn<br>$340$ Gỗ + $9$ TT |
-| **Giường ngủ** (`bed`) | Giường gỗ nhỏ<br>$20$ Gỗ | Nệm dày, chăn mới<br>$60$ Gỗ | Đầu giường, thảm, gấu bông<br>$120$ Gỗ + $3$ TT | Giường trắng, màn che<br>$180$ Gỗ + $6$ TT | Giường mây, trăng sao, đèn<br>$250$ Gỗ + $9$ TT |
-| **Hồ nước** (`water`) | Hồ nhỏ<br>$30$ Gỗ | Viền đá, hoa súng<br>$75$ Gỗ | Hồ rộng, vịt con<br>$150$ Gỗ + $3$ TT | Đài phun nước, đèn hồ<br>$230$ Gỗ + $6$ TT | Thác nước, cầu trượt<br>$310$ Gỗ + $9$ TT |
+| Nơi | Món | Các cấp (Xu Gỗ) |
+| :--- | :--- | :--- |
+| Sân vườn | **Ngôi nhà** (`house`) | Nhà gỗ nhỏ ($0$) → Mái ngói, ống khói, hoa cửa sổ ($90$) → Thêm một tầng và ban công ($170$ + $3$ TT) → Tường trắng, mái hiên, pin mặt trời ($260$ + $5$ TT) → Biệt thự có tháp và đèn ($360$ + $8$ TT) |
+| Sân vườn | **Cây trong vườn** (`garden`) | Trồng một cây non ($25$) → Cây lớn hơn, thêm hoa ($70$) → Cây ra quả, có xích đu ($140$ + $3$ TT) → Dây đèn, ghế và hàng rào ($220$ + $6$ TT) → Nhà trên cây và đèn lồng ($300$ + $9$ TT) |
+| Sân vườn | **Khu vui chơi** (`play`) | Một chiếc xích đu ($25$) → Thêm cầu trượt ($70$) → Tháp leo và bóng ($140$ + $4$ TT) |
+| Sân vườn | **Vườn rau** (`veg`) | Luống mầm xanh ($20$) → Cà rốt, cà chua, bù nhìn ($55$) → Nhà kính và bí ngô ($110$ + $4$ TT) |
+| Sân vườn | **Hồ nước** (`water`) | Đào một hồ nhỏ ($30$) → Viền đá và hoa súng ($75$) → Hồ rộng hơn, có vịt con ($150$ + $3$ TT) → Đài phun nước và đèn hồ ($230$ + $6$ TT) → Thác nước và cầu trượt ($310$ + $9$ TT) |
+| Phòng khách | **Phòng khách** (`sofa`) | Một chiếc ghế bành ($20$) → Ghế đôi và gối ôm ($60$) → Ghế lớn, thảm, đèn đứng ($110$ + $3$ TT) → Ghế ba chỗ và tivi ($170$ + $5$ TT) → Chậu cây và một chú mèo ($230$ + $8$ TT) |
+| Phòng khách | **Kệ sách** (`study`) | Kệ nhỏ với vài cuốn sách ($35$) → Thêm một tầng, thêm sách ($85$) → Ba tầng, quả địa cầu, đèn ($170$ + $3$ TT) → Kệ trắng có đèn, thang, ghế ($250$ + $6$ TT) → Thư viện vòm, kính thiên văn ($340$ + $9$ TT) |
+| Phòng khách | **Đàn piano** (`piano`) | Đàn phím điện tử ($30$) → Piano gỗ ($80$) → Đại dương cầm ($160$ + $4$ TT) |
+| Phòng khách | **Lò sưởi** (`fire`) | Lò sưởi gạch nhỏ ($25$) → Ống khói và đồng hồ ($70$) → Lò sưởi trắng, treo tất ($140$ + $4$ TT) |
+| Phòng ngủ | **Giường ngủ** (`bed`) | Giường gỗ nhỏ ($20$) → Nệm dày, gối và chăn mới ($60$) → Đầu giường, thảm, gấu bông ($120$ + $3$ TT) → Giường trắng có màn che ($180$ + $6$ TT) → Giường mây, trăng sao, đèn ($250$ + $9$ TT) |
+| Phòng ngủ | **Tủ quần áo** (`closet`) | Giá treo đồ ($20$) → Tủ gỗ hai cánh ($60$) → Tủ lớn có gương ($120$ + $4$ TT) |
+| Phòng ngủ | **Bàn học** (`desk`) | Bàn nhỏ và một cuốn sách ($25$) → Đèn học, ghế và ngăn kéo ($65$) → Máy tính, kệ sách, cúp ($130$ + $4$ TT) |
+| Phòng ngủ | **Góc đồ chơi** (`toys`) | Thùng đồ chơi ($20$) → Khối số và tàu hỏa ($55$) → Lều có đèn nhấp nháy ($110$ + $4$ TT) |
+| Nhà bếp | **Nhà bếp** (`kitchen`) | Bếp nhỏ và nồi súp ($25$) → Tủ bếp và tô trái cây ($65$) → Tủ lạnh và kệ cốc ($120$ + $3$ TT) → Bếp trắng có máy hút mùi ($185$ + $5$ TT) → Đèn thả, bàn ăn và bánh kem ($250$ + $8$ TT) |
+| Nhà bếp | **Bàn ăn** (`dining`) | Bàn nhỏ và tách trà ($20$) → Khăn trải, hoa, hai ghế ($60$) → Bàn tiệc và đèn chùm ($120$ + $4$ TT) |
+| Nhà bếp | **Bể cá** (`fish`) | Một chú cá vàng ($25$) → Bể kính ba chú cá ($65$) → Bể lớn, san hô, rùa con ($130$ + $4$ TT) |
+| Nhà bếp | **Quầy kem** (`ice`) | Xe kem nhỏ ($20$) → Thêm ô và nhiều vị ($60$) → Tiệm kem đủ sáu vị ($120$ + $4$ TT) |
 
 * **Cả sân đẹp dần theo tổng số sao:** $4$ sao có hàng rào, $8$ sao có lối đi, $12$ sao có dây đèn, $16$ sao có khinh khí cầu, $20$ sao có cầu vồng.
 
-> **Tổng tài nguyên để hoàn thiện $100\%$ Tổ Ấm:** $3060$ Xu Gỗ và $72$ Tinh Thể Suối. Người chơi cũ giữ nguyên cấp đang có (cấp $3$ cũ thành cấp $3$ trên $5$).
+> **Tổng tài nguyên để hoàn thiện $100\%$ Tổ Ấm:** $7325$ Xu Gỗ và $160$ Tinh Thể Suối. Người chơi cũ giữ nguyên cấp đang có.
 
 ### 6.0. Thú lớn dần, trang phục và dùng nội thất (v1.3)
 * **Lớn dần:** chiều cao tăng theo từng Quả Mọng: $20$ cm khi mới có trứng, thêm $25$ cm mỗi cấp, tới $95$ cm ở Cấp 4, rồi thêm $5$ cm mỗi Bậc Thân Thiết (tối đa $145$ cm). Hình thú to dần theo chiều cao ở mọi màn hình.
@@ -189,17 +203,17 @@ Thú đạt Cấp 4 vẫn ăn được: mỗi $150$ Quả Mọng tăng $1$ **B�
 | Hoàng Gia | Vương miện, huy chương, váy xòe, cánh bướm | Trái tim |
 
 * **Món lẻ:** mũ rơm, mũ lưỡi trai, khăn len, vòng chuông, quần yếm, ba lô, bóng bay, kẹo mút, ủng đi mưa.
-* **Dùng nội thất:** chạm vào một món (hoặc để thú tự đi dạo), thú sẽ tới ngủ, ngắm hoa, tắm hoặc học. Mỗi bậc nội thất có câu nói riêng.
+* **Dùng nội thất:** chạm vào một món (hoặc để thú tự đi dạo), thú sẽ tới dùng món đó: ngủ, tắm, đọc sách, đàn, ăn… Mỗi bậc nội thất có câu nói riêng.
 * **Bảng tổng kết lượt** giới thiệu món trang phục rẻ nhất chưa có và số Gỗ còn thiếu.
 
-### 6.0b. Cơ sở cân bằng hiện tại (v1.6, mô phỏng)
+### 6.0b. Cơ sở cân bằng hiện tại (v1.7, mô phỏng)
 Số lượt (trung vị), luôn chơi Thư Giãn ở vùng cao nhất đã mở. Tốc độ và độ chính xác của người chơi là **giả định**. Chạy lại bằng `python3 tools/balance_sim.py`.
 
 | Người chơi giả định | Món đầu tiên | Thú Cấp 4 | Đủ nội thất và trang phục |
 | :--- | :---: | :---: | :---: |
-| Bé làm chậm | $2$ | $34$ | $181$ |
-| Bé quen tính | $1$ | $19$ | $96$ |
-| Người tính thạo | $1$ | $8$ | $40$ |
+| Bé làm chậm | $1$ | $34$ | $189$ |
+| Bé quen tính | $1$ | $19$ | $123$ |
+| Người tính thạo | $1$ | $8$ | $57$ |
 
 ### 6.1. Cơ sở cân bằng của v1.1 (mô phỏng cũ, chỉ để tham khảo)
 Số lượt chơi (trung vị) để hoàn thành, mô phỏng $300$ hành trình mỗi nhóm, luôn chơi Thư Giãn ở vùng cao nhất đã mở:
@@ -322,11 +336,11 @@ Chuỗi ngày chỉ tính khi người chơi **kết thúc một lượt có ít
 ### Giai đoạn 2: Progression & Meta-game (Nuôi Thú & Tổ Ấm)
 * [ ] Hoàn thiện $4$ cấp tiến hóa thú kèm $3$ kỹ năng hoạt động đúng mô tả (*Khiên Bọt Nước*, *Đóng Băng Đá*, *Hào Quang Thông Thái*).
 * [ ] Cho phép chuyển đổi tự do giữa các Vùng toán học đã mở khóa bất cứ lúc nào.
-* [ ] Hiển thị và nâng cấp chính xác $4$ góc Tổ Ấm ($4$ món, mỗi món $5$ cấp) khớp bảng giá Xu Gỗ và Tinh Thể Suối.
+* [ ] Hiển thị và nâng cấp chính xác $4$ góc Tổ Ấm ($17$ món) khớp bảng giá Xu Gỗ và Tinh Thể Suối.
 * [ ] Kiểm thử chuyển đổi tệp lưu v1.0 → v1.1, Xuất / Nhập tệp lưu, và chuỗi ngày với Lá Nghỉ.
 
 ### Giai đoạn 3: Hoàn thiện Đồ họa, Âm thanh & Đóng gói (Polish)
-* [ ] Thay thế/tinh chỉnh bộ Sprite/Animation chính thức cho $4$ cấp thú cưng và $4$ món nội thất ($5$ cấp) theo phong cách màu nước ấm áp (*Cozy*).
+* [ ] Thay thế/tinh chỉnh bộ Sprite/Animation chính thức cho $4$ cấp thú cưng và $17$ món nội thất theo phong cách màu nước ấm áp (*Cozy*).
 * [ ] Tích hợp đầy đủ bộ SFX phản hồi tức thì và kiểm tra lưu trữ ngoại tuyến an toàn khi tắt/mở lại ứng dụng.
 * [ ] Ẩn thanh công cụ Sandbox Debug và kiểm thử hiển thị responsive trên màn hình điện thoại dọc, máy tính bảng và trình duyệt máy tính.
 
@@ -352,6 +366,7 @@ Chuỗi ngày chỉ tính khi người chơi **kết thúc một lượt có ít
 | 5, 6 | Tăng mốc XP và giá nội thất | Người chơi thạo hoàn thành toàn bộ v1.0 sau khoảng $5$ lượt |
 | 5.1 | Thêm Bậc Thân Thiết | Quả Mọng vô dụng sau Cấp 4 |
 | 8.1 | Streak tính theo lượt chơi, có Lá Nghỉ | Giảm áp lực; xử lý chỉnh đồng hồ |
+| 6, 4.3 (v1.7) | Ngôi nhà, $3$ phòng trong nhà, thêm $13$ món nội thất; tăng Xu Gỗ của Rương Về Đích | Góp ý: chỉ $4$ món là ít, chưa giống ngôi nhà |
 | 6.0 (v1.6) | $33$ món cho $7$ chỗ mặc, $6$ bộ hóa trang | Góp ý: trang phục ít và trùng loại, toàn là mũ |
 | 6 (v1.5) | Nội thất là một món lớn dần qua $5$ cấp thay vì $3$ món khác nhau; sân đẹp dần theo số sao | Góp ý: thay món mới cho món cũ làm phần thưởng nhạt |
 | 3.3, 3.4 (v1.4) | Thư Giãn $8 \rightarrow 12$ giây và bỏ nước xiết; Nhịp Nhanh $4 \rightarrow 6$ giây; Siêu Tốc $2.2 \rightarrow 3$ giây; hệ số Vùng 2 $1.25 \rightarrow 1.5$ | Mô phỏng một bé làm chậm (giả định 6–12 giây/câu) ở Thư Giãn: tỷ lệ về đích tăng từ $13$–$38\%$ lên $89$–$93\%$ |
